@@ -1,12 +1,16 @@
 ﻿
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SmartWorkSpasePLL.Dtos.Request;
 using SmartWorkSpasePLL.Services.Interfaces;
+using SmartWorkSpasePLL.Utilise;
 
 namespace SmartWorkSpasePL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class OvertimeSessionController : ControllerBase
     {
         private readonly IOvertimeSessionService _overtimeSessionService;
@@ -17,22 +21,32 @@ namespace SmartWorkSpasePL.Controllers
             _overtimeSessionService = overtimeSessionService;
         }
 
+        private string? CurrentUserId =>
+            User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         // POST: api/OvertimeSession
         [HttpPost]
+        [Authorize(Roles = DS.EMPLOYEE_ROLE)]
         public async Task<IActionResult> CreateOvertimeSession(
-            [FromQuery] string employeeId,
             [FromBody] CreateOvertimeSessionRequest request)
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(CurrentUserId))
+                    return Unauthorized();
+
                 var result = await _overtimeSessionService
-                    .CreateOvertimeSessionAsync(employeeId, request);
+                    .CreateOvertimeSessionAsync(CurrentUserId, request);
 
                 return Ok(result);
             }
             catch (ArgumentException ex)
             {
                 return BadRequest(new { message = ex.Message });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
             }
             catch (InvalidOperationException ex)
             {
@@ -42,13 +56,16 @@ namespace SmartWorkSpasePL.Controllers
 
         // GET: api/OvertimeSession/my-sessions
         [HttpGet("my-sessions")]
-        public async Task<IActionResult> GetMyOvertimeSessions(
-            [FromQuery] string employeeId)
+        [Authorize(Roles = DS.EMPLOYEE_ROLE)]
+        public async Task<IActionResult> GetMyOvertimeSessions()
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(CurrentUserId))
+                    return Unauthorized();
+
                 var result = await _overtimeSessionService
-                    .GetMyOvertimeSessionsAsync(employeeId);
+                    .GetMyOvertimeSessionsAsync(CurrentUserId);
 
                 return Ok(result);
             }
@@ -60,13 +77,16 @@ namespace SmartWorkSpasePL.Controllers
 
         // GET: api/OvertimeSession/my-sessions/summary
         [HttpGet("my-sessions/summary")]
-        public async Task<IActionResult> GetMyOvertimeSessionsSummary(
-            [FromQuery] string employeeId)
+        [Authorize(Roles = DS.EMPLOYEE_ROLE)]
+        public async Task<IActionResult> GetMyOvertimeSessionsSummary()
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(CurrentUserId))
+                    return Unauthorized();
+
                 var result = await _overtimeSessionService
-                    .GetMyOvertimeSessionsSummaryAsync(employeeId);
+                    .GetMyOvertimeSessionsSummaryAsync(CurrentUserId);
 
                 return Ok(result);
             }
@@ -80,16 +100,18 @@ namespace SmartWorkSpasePL.Controllers
             }
         }
 
-        // GET: api/OvertimeSession/{id}
+        // GET: api/OvertimeSession/5
         [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetOvertimeSessionById(
-            int id,
-            [FromQuery] string employeeId)
+        [Authorize(Roles = DS.EMPLOYEE_ROLE)]
+        public async Task<IActionResult> GetOvertimeSessionById(int id)
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(CurrentUserId))
+                    return Unauthorized();
+
                 var result = await _overtimeSessionService
-                    .GetOvertimeSessionByIdAsync(id, employeeId);
+                    .GetOvertimeSessionByIdAsync(id, CurrentUserId);
 
                 return Ok(result);
             }
@@ -103,16 +125,18 @@ namespace SmartWorkSpasePL.Controllers
             }
         }
 
-        // PUT: api/OvertimeSession/{id}/approve
+        // PUT: api/OvertimeSession/5/approve
         [HttpPut("{id:int}/approve")]
-        public async Task<IActionResult> ApproveOvertimeSession(
-            int id,
-            [FromQuery] string approverId)
+        [Authorize(Roles = $"{DS.ADMIN_ROLE},{DS.MANAGER_ROLE},{DS.HR_ROLE}")]
+        public async Task<IActionResult> ApproveOvertimeSession(int id)
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(CurrentUserId))
+                    return Unauthorized();
+
                 var result = await _overtimeSessionService
-                    .ApproveOvertimeSessionAsync(id, approverId);
+                    .ApproveOvertimeSessionAsync(id, CurrentUserId);
 
                 return Ok(result);
             }
@@ -130,16 +154,18 @@ namespace SmartWorkSpasePL.Controllers
             }
         }
 
-        // PUT: api/OvertimeSession/{id}/reject
+        // PUT: api/OvertimeSession/5/reject
         [HttpPut("{id:int}/reject")]
-        public async Task<IActionResult> RejectOvertimeSession(
-            int id,
-            [FromQuery] string approverId)
+        [Authorize(Roles = $"{DS.ADMIN_ROLE},{DS.MANAGER_ROLE},{DS.HR_ROLE}")]
+        public async Task<IActionResult> RejectOvertimeSession(int id)
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(CurrentUserId))
+                    return Unauthorized();
+
                 var result = await _overtimeSessionService
-                    .RejectOvertimeSessionAsync(id, approverId);
+                    .RejectOvertimeSessionAsync(id, CurrentUserId);
 
                 return Ok(result);
             }
