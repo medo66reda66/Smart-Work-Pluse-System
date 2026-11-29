@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Scalar;
 using Scalar.AspNetCore;
 
 using SmartWorkSpaseADL.Data.Context;
@@ -16,9 +15,9 @@ using SmartWorkSpaseADL.Repositories.Interfaces;
 using SmartWorkSpasePLL.Services.Classes;
 using SmartWorkSpasePLL.Services.Interfaces;
 using SmartWorkSpasePLL.Utilise;
-using System;
+
 using System.Text;
-using System.Threading.Tasks;
+
 namespace SmartWorkSpasePL
 {
     public class Program
@@ -40,6 +39,8 @@ namespace SmartWorkSpasePL
                 )
             );
 
+            // Identity
+            builder.Services.AddIdentity<Applicationuser, IdentityRole>(options =>
             // Company Settings
             builder.Services.AddScoped<
                 IRepository<CompanySetting>,
@@ -68,26 +69,46 @@ namespace SmartWorkSpasePL
             // Development
             builder.Services.AddIdentity<Applicationuser, IdentityRole>(option =>
             {
-                option.Password.RequireDigit = false;
-                option.Password.RequiredLength = 6;
-                option.Password.RequireNonAlphanumeric = false;
-                option.Password.RequireUppercase = false;
-                option.Password.RequireLowercase = false;
-                option.User.RequireUniqueEmail = false;
-                option.SignIn.RequireConfirmedEmail = false;
+                options.Password.RequireDigit = false;
+                options.Password.RequiredLength = 6;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireLowercase = false;
+                options.User.RequireUniqueEmail = false;
+                options.SignIn.RequireConfirmedEmail = false;
             })
-             .AddEntityFrameworkStores<AppDbContext>()
-             .AddDefaultTokenProviders();
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddDefaultTokenProviders();
 
-
+            // Generic Repositories
             builder.Services.AddScoped<IRepository<CompanySetting>, Repository<CompanySetting>>();
             builder.Services.AddScoped<IRepository<Notification>, Repository<Notification>>();
+            builder.Services.AddScoped<IRepository<OvertimeSession>, Repository<OvertimeSession>>();
+            builder.Services.AddScoped<IRepository<Project>, Repository<Project>>();
+            builder.Services.AddScoped<IRepository<ProjectTask>, Repository<ProjectTask>>();
+
+            // Company Settings Service
             builder.Services.AddScoped<ICompanySettingService, CompanySettingService>();
+
+            // Authentication Services
             builder.Services.AddScoped<IApplicationuserAuthServise, ApplicationuserAuthServise>();
+            builder.Services.AddScoped<ITokenService, TokenService>();
+
+            // Existing Business Services
             builder.Services.AddScoped<IFinanceService, FinanceService>();
             builder.Services.AddScoped<IHrService, HrService>();
             builder.Services.AddScoped<IAdminService, AdminService>();
-            builder.Services.AddScoped<ITokenService, TokenService>();
+
+            // Overtime Service
+            builder.Services.AddScoped<IOvertimeSessionService, OvertimeSessionService>();
+
+            // Project Management Service
+            builder.Services.AddScoped<IProjectService, ProjectService>();
+
+            // Project Task Management Service
+            builder.Services.AddScoped<IProjectTaskService, ProjectTaskService>();
+
+            // Database Initializer
             builder.Services.AddScoped<IDBIntializer, DBIntializer>();
             builder.Services.AddScoped<IProfileService, ProfileService>();
             builder.Services.AddScoped<IAttendanceRecordAndCardService, AttendanceRecordAndCardService>();
@@ -96,24 +117,34 @@ namespace SmartWorkSpasePL
             builder.Services.AddScoped<ICardService, CardService>();
             builder.Services.AddScoped<IAttendanceRecordRepository, AttendanceRecordRepository>();
 
+            // JWT Authentication
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme =
+                    JwtBearerDefaults.AuthenticationScheme;
 
-            builder.Services.AddAuthentication(opt => {
-                opt.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-                opt.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme =
+                    JwtBearerDefaults.AuthenticationScheme;
             })
-           .AddJwtBearer(options =>
-           {
-               options.TokenValidationParameters = new TokenValidationParameters
-               {
-                   ValidateIssuer = true,
-                   ValidateAudience = true,
-                   ValidateLifetime = true,
-                   ValidateIssuerSigningKey = true,
-                   ValidIssuer = "https://localhost:7295",
-                   ValidAudience = "https://localhost:7295",
-                   IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("Nf7$Pq19!sD@84LmZ#xT2wQvR%k9Hp36"))
-               };
-           });
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+
+                    ValidIssuer = "https://localhost:7295",
+                    ValidAudience = "https://localhost:7295",
+
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(
+                            "Nf7$Pq19!sD@84LmZ#xT2wQvR%k9Hp36"
+                        )
+                    )
+                };
+            });
 
             builder.Services.AddHangfire(config =>
                 config
@@ -129,11 +160,16 @@ namespace SmartWorkSpasePL
 
             var app = builder.Build();
 
-            var scope = app.Services.CreateScope();
-            var service = scope.ServiceProvider.GetService<IDBIntializer>();
-            await service!.Intialize();
+            // Database Initialization
+            using (var scope = app.Services.CreateScope())
+            {
+                var service = scope.ServiceProvider
+                    .GetRequiredService<IDBIntializer>();
 
-            // Configure the HTTP request pipeline.
+                await service.Intialize();
+            }
+
+            // HTTP Request Pipeline
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
