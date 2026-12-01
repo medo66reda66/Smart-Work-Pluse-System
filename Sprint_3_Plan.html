@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>وثيقة المواصفات الفنية وتوزيع مهام السبرنت الثالث - SmartWorkspace</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap');
+
+        @page {
+            size: A4;
+            margin: 12mm 10mm 15mm 10mm;
+            @bottom-right {
+                content: "صفحة " counter(page);
+                font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+                font-size: 8.5pt;
+                color: #64748b;
+            }
+            @bottom-left {
+                content: "SmartWorkspace - Sprint 3 Specification (Fines & Rewards Engine)";
+                font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+                font-size: 8pt;
+                color: #94a3b8;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            color: #1e293b;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.58;
+            font-size: 9.8pt;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            font-weight: 700;
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .en {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Segoe UI', Consolas, sans-serif;
+        }
+
+        code, pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 8.2pt;
+            border: 1px solid #e2e8f0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 10px 13px;
+            border-radius: 7px;
+            font-size: 8pt;
+            line-height: 1.45;
+            margin: 8px 0 12px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            page-break-inside: avoid;
+        }
+
+        /* Header Banner */
+        .header-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+
+        .header-banner h1 {
+            color: #ffffff;
+            font-size: 17.5pt;
+            font-weight: 900;
+            margin-bottom: 3px;
+        }
+
+        .header-banner .subtitle {
+            font-size: 11pt;
+            color: #93c5fd;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 8.8pt;
+        }
+
+        .header-meta div span {
+            color: #cbd5e1;
+        }
+
+        .header-meta div strong {
+            color: #ffffff;
+        }
+
+        /* Team Grid (2 Columns for Mahmoud & Hassan) */
+        .team-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .team-card {
+            border-radius: 9px;
+            padding: 11px 14px;
+            color: white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-amber {
+            background: linear-gradient(135deg, #b45309 0%, #7c2d12 100%);
+        }
+
+        .card-emerald {
+            background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+        }
+
+        .team-card h3 {
+            color: #ffffff;
+            font-size: 13.5pt;
+            margin-bottom: 3px;
+        }
+
+        .team-card .role-title {
+            font-size: 9pt;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 8px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+        }
+
+        .team-card ul {
+            margin: 0;
+            padding-right: 18px;
+            font-size: 8.6pt;
+        }
+
+        .team-card li {
+            margin-bottom: 3px;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .avoid-break {
+            page-break-inside: avoid;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 2.5px solid #2563eb;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            margin-top: 8px;
+            page-break-after: avoid;
+        }
+
+        .section-header.amber { border-bottom-color: #d97706; }
+        .section-header.emerald { border-bottom-color: #059669; }
+        .section-header.indigo { border-bottom-color: #4f46e5; }
+        .section-header.slate { border-bottom-color: #334155; }
+
+        .section-header h2 {
+            font-size: 14pt;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 7.8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-emerald { background-color: #d1fae5; color: #065f46; }
+        .badge-indigo { background-color: #e0e7ff; color: #3730a3; }
+        .badge-amber { background-color: #fef3c7; color: #92400e; }
+        .badge-red { background-color: #fee2e2; color: #991b1b; }
+        .badge-slate { background-color: #f1f5f9; color: #334155; }
+
+        /* Subheadings */
+        h4 {
+            font-size: 10.5pt;
+            color: #0f172a;
+            margin: 12px 0 6px 0;
+            page-break-after: avoid;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin: 8px 0 14px 0;
+            font-size: 8pt;
+            page-break-inside: auto;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 7px;
+            text-align: right;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        table code {
+            font-size: 7.5pt;
+            padding: 1px 4px;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .http-method {
+            font-weight: 700;
+            font-family: Consolas, monospace;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 7.4pt;
+            display: inline-block;
+        }
+
+        .http-get { background-color: #e0f2fe; color: #0369a1; }
+        .http-post { background-color: #dcfce7; color: #15803d; }
+        .http-put { background-color: #fef9c3; color: #a16207; }
+        .http-delete { background-color: #fee2e2; color: #b91c1c; }
+
+        /* Flow Diagrams */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0 14px 0;
+            gap: 6px;
+            page-break-inside: avoid;
+        }
+
+        .flow-box {
+            flex: 1;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 8pt;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+
+        .flow-box.active-amber {
+            border-color: #d97706;
+            background-color: #fffbeb;
+        }
+
+        .flow-box.active-emerald {
+            border-color: #059669;
+            background-color: #ecfdf5;
+        }
+
+        .flow-arrow {
+            color: #64748b;
+            font-size: 13pt;
+            font-weight: bold;
+        }
+
+        /* Callout boxes */
+        .callout {
+            border-right: 4px solid #2563eb;
+            background-color: #f0f7ff;
+            padding: 10px 13px;
+            border-radius: 0 7px 7px 0;
+            margin: 10px 0;
+            font-size: 8.8pt;
+        }
+
+        .callout.warning {
+            border-right-color: #d97706;
+            background-color: #fffbeb;
+        }
+
+        .callout.danger {
+            border-right-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .callout.success {
+            border-right-color: #059669;
+            background-color: #ecfdf5;
+        }
+
+        .callout.indigo {
+            border-right-color: #4f46e5;
+            background-color: #eef2ff;
+            margin: 6px 0;
+            padding: 8px 12px;
+            font-size: 8.2pt;
+        }
+
+        .callout-title {
+            font-weight: 800;
+            margin-bottom: 4px;
+            font-size: 9.4pt;
+            color: #0f172a;
+        }
+
+        /* Rules Box */
+        .rules-list {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 10px 18px;
+            margin: 8px 0 12px 0;
+            font-size: 8.8pt;
+        }
+
+        .rules-list li {
+            margin-bottom: 5px;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 8px 0 14px 0;
+            page-break-inside: avoid;
+        }
+
+        .feature-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 10px 12px;
+            background: #ffffff;
+            font-size: 8.5pt;
+        }
+
+        .feature-box strong {
+            display: block;
+            color: #0f172a;
+            margin-bottom: 3px;
+            font-size: 9pt;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 10px 0 14px 0;
+            page-break-inside: avoid;
+        }
+
+        .kpi-item {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .kpi-item .kpi-val {
+            font-size: 11.5pt;
+            font-weight: 800;
+            color: #1e3a8a;
+            direction: ltr;
+        }
+
+        .kpi-item .kpi-lbl {
+            font-size: 7.8pt;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================== -->
+    <!-- COVER / OVERVIEW                                         -->
+    <!-- ======================================================== -->
+    <div class="header-banner">
+        <h1>وثيقة المواصفات الفنية وتوزيع مهام السبرنت الثالث (Sprint 3)</h1>
+        <div class="subtitle">محرك الغرامات الانضباطية ونظام المكافآت والمحفظة المالية — SmartWorkspace (.NET 9 Web API)</div>
+        <div class="header-meta">
+            <div><span>تاريخ الإصدار:</span> <strong>نوفمبر 2026</strong></div>
+            <div><span>النمط المعماري:</span> <strong>Clean Layered Architecture (PL / PLL / ADL)</strong></div>
+            <div><span>نطاق السبرنت:</span> <strong>Fine Engine &amp; Reward Engine</strong></div>
+            <div><span>حالة السبرنت:</span> <strong>Ready for Implementation</strong></div>
+        </div>
+    </div>
+
+    <!-- Team Work Division Cards -->
+    <div class="team-grid-2">
+        <div class="team-card card-amber">
+            <h3>1. محمود — Fine &amp; Disciplinary Engine</h3>
+            <div class="role-title">جدول الغرامات (Fines) + محرك المحاسبة والحظر والمدفوعات</div>
+            <ul>
+                <li>محرك احتساب الغرامات التلقائي بنظام الحِزم (<code>BlackForFine</code> &amp; <code>BlueForFine</code>) بعد مقاصة الكروت.</li>
+                <li>إدارة دورة حياة الغرامة (<code>Unpaid</code> &larr; <code>Overdue</code> / <code>Paid</code> / <code>Waived</code>) وفترة السماح <code>DueDate</code>.</li>
+                <li>تحديث الحظر الفعلي في <code>AttendanceRecordAndCardService</code> لفحص جدول <code>Fines</code> قبل Check-In.</li>
+                <li>سداد متعدد القنوات (نقدي / خصم راتب / PayPal / خصم من رصيد المكافآت) + السداد المجمّع <code>Pay All</code>.</li>
+                <li>الغرامات الإدارية اليدوية + معاينة الغرامة (Dry Run) + Job يومي في Hangfire للغرامات المتأخرة.</li>
+                <li>لوحة تحليلات وتقارير الغرامات حسب الحالة والأقسام والموظفين.</li>
+            </ul>
+        </div>
+
+        <div class="team-card card-emerald">
+            <h3>2. حسن — Reward &amp; Wallet Incentives Engine</h3>
+            <div class="role-title">جدول المكافآت (Rewards) + محفظة الرصيد والسحب والمنافسة</div>
+            <ul>
+                <li>محرك استحقاق المكافآت التلقائي عند بلوغ صافي الكروت الخضراء حد <code>GreenForReward</code> (65 كارت).</li>
+                <li>دعم الحِزم المتعددة وتصفية الكروت المستهلكة إلى <code>Settled</code> مع بقاء الفائض <code>Active</code>.</li>
+                <li>محفظة المكافآت: تتبع <code>Amount</code> و <code>UsedAmount</code> وحساب <code>RemainingAmount</code> بدقة.</li>
+                <li>المطالبة والسحب عبر PayPal (سحب كلي أو جزئي، أو سحب مجمّع FIFO من المحفظة).</li>
+                <li>ميزة ذكية: خصم رصيد المكافآت لسداد الغرامات (<code>Reward-to-Fine Wallet Deduction</code>).</li>
+                <li>مؤشر تقدم الموظف نحو المكافأة القادمة + مكافآت يدوية + لوحة الشرف <code>Leaderboard</code> + Hangfire Job شهري.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Company Settings Reference Strip -->
+    <div class="kpi-strip">
+        <div class="kpi-item">
+            <div class="kpi-val">BlackForFine = 30</div>
+            <div class="kpi-lbl">عدد الكروت السوداء لإصدار غرامة</div>
+        </div>
+        <div class="kpi-item">
+            <div class="kpi-val">BlueForFine = 60</div>
+            <div class="kpi-lbl">صافي الكروت الزرقاء لإصدار غرامة</div>
+        </div>
+        <div class="kpi-item">
+            <div class="kpi-val">GreenForReward = 65</div>
+            <div class="kpi-lbl">صافي الكروت الخضراء لاستحقاق مكافأة</div>
+        </div>
+        <div class="kpi-item">
+            <div class="kpi-val">BlocksCheckIn = true</div>
+            <div class="kpi-lbl">منع الحضور عند وجود غرامة مستحقة</div>
+        </div>
+    </div>
+
+    <!-- Architecture, Entities & Schema Alignment -->
+    <div class="section">
+        <div class="section-header slate">
+            <h2>الأساس المعماري ومراجعة الـ Entities الحالية في المشروع</h2>
+            <span class="badge badge-slate">Codebase Alignment</span>
+        </div>
+
+        <div class="rules-list">
+            <li><strong>الالتزام بالطبقات الثلاث:</strong> الـ Entities والـ Config في <code>SmartWorkSpaseADL</code>، والـ DTOs والمنطق الحسابي والتحقق في <code>SmartWorkSpasePLL</code>، والـ Controllers في <code>SmartWorkSpasePL</code> بدون أي Business Logic داخل الـ Controller.</li>
+            <li><strong>قراءة الإعدادات ديناميكياً:</strong> يتم جلب القيم من <code>ICompanySettingService.GetCompanySettingAsync()</code> (أو <code>GetCompanySettingByIdAsync(1)</code>) مع التحقق من وجود الإعدادات وأن القيم الحسابية أكبر من صفر.</li>
+            <li><strong>توحيد معالجة الأخطاء (Exception Handling):</strong> اتباع نفس أسلوب <code>OvertimeSessionController</code> و <code>ProjectController</code> باستخدام <code>ArgumentException</code> (400)، و<code>KeyNotFoundException</code> (404)، و<code>InvalidOperationException</code> (400/409).</li>
+            <li><strong>الإشعارات الفورية (Notifications):</strong> أي حدث مالي (إصدار غرامة، تحولها لـ Overdue، سداد، إعفاء، استحقاق مكافأة، سحب PayPal) يُنشئ إشعاراً في جدول <code>Notifications</code> للموظف والإدارة المختصة (<code>HR</code> / <code>Finance</code>).</li>
+        </div>
+
+        <div class="callout indigo avoid-break">
+            <div class="callout-title">ملاحظات فنية مهمة على الـ Entities الموجودة حالياً (<code>Fine.cs</code> و <code>Reward.cs</code>):</div>
+            <ul style="margin: 0; padding-right: 18px;">
+                <li><strong>في <code>SmartWorkSpaseADL/Entities/Fine.cs</code>:</strong>
+                    الحقول الحالية هي: <code>Id</code>, <code>ApplicationUserId</code>, <code>Type</code> (<code>Blackcard = 1, Bluecard = 2</code>), <code>Amount</code>, <code>BlocksCheckIn</code>, <code>Status</code> (نوعه <code>string</code> مع وجود <code>enum FineStatus</code>), <code>Method</code>, <code>IssuedAt</code>, <code>DueDate</code>, <code>PaidAt</code> (نوعه <code>bool</code>).
+                    <br><strong>التوجيه التنفيذي:</strong> يُستخدم <code>Status</code> بقيم نصية ثابتة (<code>"Unpaid"</code>, <code>"Paid"</code>, <code>"Overdue"</code>, <code>"Waived"</code>) ويُضبط <code>PaidAt = true</code> عند السداد. <em>(تحسين موصى به عبر Migration سريعة:</em> إضافة <code>Disciplinary = 3</code> لـ <code>Type</code>، وإضافة حقول <code>Reason</code> و <code>PaidDate (DateTime?)</code> و <code>SettledByUserId</code> للشفافية والتدقيق المالي).
+                </li>
+                <li><strong>في <code>SmartWorkSpaseADL/Entities/Reward.cs</code>:</strong>
+                    الحقول الحالية هي: <code>Id</code>, <code>ApplicationUserId</code>, <code>Amount</code>, <code>UsedAmount</code>, <code>PayPalNumber</code> (MaxLength 50), <code>IsClaimed</code>, <code>CreatedAt</code>.
+                    <br><strong>التوجيه التنفيذي:</strong> يُحسب الرصيد المتاح دائماً بالمعادلة <code>RemainingAmount = Amount - UsedAmount</code>، ولا تصبح <code>IsClaimed = true</code> إلا عندما يصل <code>UsedAmount == Amount</code>. <em>(تحسين موصى به عبر Migration سريعة:</em> إضافة <code>Source</code> مثل <code>"GreenCards"</code> / <code>"ManualBonus"</code> / <code>"ProjectCompletion"</code> وحقل <code>Notes</code>).
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 1: MAHMOUD (FINE & DISCIPLINARY ENGINE)          -->
+    <!-- ======================================================== -->
+    <div class="page-break"></div>
+
+    <div class="section">
+        <div class="section-header amber">
+            <h2>الجزء الأول: مهام محمود — محرك الغرامات الانضباطية (Fine Engine)</h2>
+            <span class="badge badge-amber">Module: Fines</span>
+        </div>
+
+        <p>
+            يتولى محمود بناء طبقة الخدمات والـ DTOs والـ API الكاملة لجدول <code>Fines</code>، بحيث لا يكون مجرد CRUD بسيط، بل محركاً متكاملاً يحاسب الكروت بدقة بدون ازدواجية، يمنع الحضور تلقائياً للمتعثرين، ويدعم السداد المرن والإعفاء والجدولة التلقائية.
+        </p>
+
+        <h4>1. المنطق الأساسي وقواعد الحساب الدقيقة (Core Business Logic):</h4>
+        <div class="callout warning">
+            <ol style="margin: 0; padding-right: 18px;">
+                <li><strong>مقاصة الكروت قبل احتساب الغرامة (Pre-Calculation Card Offset):</strong>
+                    <ul>
+                        <li>قبل حساب غرامات الكروت الزرقاء، يجلب المحرك جميع كروت الموظف التي حالتها <code>CardStatus.Active</code>.</li>
+                        <li>إذا وُجدت كروت خضراء وزرقاء معاً، تتم مقاصة <code>offset = Math.Min(ActiveGreen, ActiveBlue)</code> من الأقدم أولاً (<code>OrderBy(c =&gt; c.IssuedAt)</code>) وتحويلها إلى <code>CardStatus.Settled</code>.</li>
+                        <li><strong>الهدف:</strong> ضمان عدم فرض غرامة على كروت زرقاء معوّضة بكروت خضراء، وعدم استهلاك الكروت الخضراء الفائضة التي تخص نظام المكافآت.</li>
+                    </ul>
+                </li>
+                <li><strong>احتساب الغرامات بنظام الحِزم (Batch Threshold Logic):</strong>
+                    <ul>
+                        <li><strong>الكروت السوداء (لا تُلغى أبداً بالأخضر):</strong> يُحسب عدد الحزم <code>blackBatches = ActiveBlack.Count / settings.BlackForFine</code> (مثال: 65 كارت أسود &divide; 30 = 2 حزمة، ويتبقى 5 كروت <code>Active</code>).</li>
+                        <li>لكل حزمة (أو بسجل موحد بقيمة <code>blackBatches * settings.BlackFineAmount</code>) تُنشأ غرامة <code>Type.Blackcard</code>، وتُحوّل <code>blackBatches * settings.BlackForFine</code> كارت أسود أقدم إلى <code>CardStatus.Settled</code>.</li>
+                        <li><strong>صافي الكروت الزرقاء:</strong> بعد المقاصة، يُحسب <code>blueBatches = RemainingActiveBlue.Count / settings.BlueForFine</code>.</li>
+                        <li>عند <code>blueBatches &gt; 0</code>، تُنشأ غرامة <code>Type.Bluecard</code> بقيمة <code>blueBatches * settings.BlueFineAmount</code>، وتُحوّل الكروت المحاسَبة إلى <code>CardStatus.Settled</code>.</li>
+                        <li>إذا لم يصل أي من الرصيدين للحد المطلوب (<code>blackBatches == 0 &amp;&amp; blueBatches == 0</code>)، يرجع المحرك نتيجة واضحة توضح الرصيد المتبقي لكل لون بدون إنشاء غرامة صفرية.</li>
+                    </ul>
+                </li>
+                <li><strong>خصائص الإنشاء وفترة السماح والتصعيد (Lifecycle &amp; Overdue):</strong>
+                    <ul>
+                        <li>تُنشأ كل غرامة جديدة بحالة <code>Status = "Unpaid"</code>، <code>PaidAt = false</code>، <code>IssuedAt = DateTime.UtcNow</code>، <code>DueDate = DateTime.UtcNow.AddDays(7)</code>، و<code>BlocksCheckIn = settings.RequireFinePaymentBeforeCheckIn</code>.</li>
+                        <li><strong>التصعيد التلقائي (Overdue Escalation):</strong> أي غرامة حالتها <code>"Unpaid"</code> وتجاوزت <code>DueDate &lt; DateTime.UtcNow</code> تتحول حالتها تلقائياً إلى <code>"Overdue"</code> مع تفعيل <code>BlocksCheckIn = true</code> وإرسال إشعار تحذيري عاجل للموظف.</li>
+                    </ul>
+                </li>
+                <li><strong>تكامل الحظر الفعلي مع نظام الحضور (Real Check-In Gate):</strong>
+                    <ul>
+                        <li>تعديل دالة <code>CkeckFineBeforInter(userId)</code> داخل <code>SmartWorkSpasePLL/Services/Classes/AttendanceRecordAndCardService.cs</code> (السطور 99-109) لتتحقق من:
+                            <br>1) وجود أي غرامة في جدول <code>Fines</code> حالتها <code>"Unpaid"</code> أو <code>"Overdue"</code> وقيمة <code>BlocksCheckIn == true</code>.
+                            <br>2) أو بلوغ رصيد الكروت السوداء الفعالة غير المحاسَبة الحد المسموح (<code>ActiveBlack &gt;= BlackForFine</code>) مع توليد الغرامة تلقائياً.
+                        </li>
+                    </ul>
+                </li>
+                <li><strong>منطق السداد ورفع الحظر (Payment &amp; Auto-Unblock):</strong>
+                    <ul>
+                        <li>يتحقق النظام من وجود الغرامة، وأن المستخدم يملك صلاحية سدادها (صاحب الغرامة أو <code>Admin/Finance</code>)، وأنها ليست <code>"Paid"</code> أو <code>"Waived"</code>.</li>
+                        <li>طرق السداد المعتمدة: <code>"Cash"</code> | <code>"SalaryDeduction"</code> | <code>"PayPal"</code> | <code>"RewardBalance"</code>.</li>
+                        <li>عند السداد بـ <code>"RewardBalance"</code>: استدعاء خدمة المكافآت (<code>IRewardService.DeductForFineAsync</code>) لخصم قيمة الغرامة من رصيد المكافآت المتاح (<code>RemainingAmount</code>)، وإذا كان الرصيد غير كافٍ يُرفض الطلب برسالة واضحة.</li>
+                        <li>فور تمام السداد: تحديث <code>Status = "Paid"</code>، <code>PaidAt = true</code>، <code>Method = request.Method</code>، <code>BlocksCheckIn = false</code>، وإذا لم يتبق أي غرامة مانعة على الموظف يُرفع الحظر عن الـ Check-In فوراً.</li>
+                    </ul>
+                </li>
+                <li><strong>الإعفاء الإداري (Waive Policy):</strong>
+                    <ul>
+                        <li>يستطيع <code>Admin</code> أو <code>Finance</code> فقط إعفاء غرامة غير مدفوعة (<code>Status = "Waived"</code>, <code>BlocksCheckIn = false</code>) مع إجبارية ذكر سبب الإعفاء (لا يقل عن 5 أحرف) وإرسال إشعار للـ HR والموظف.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h4>2. خوارزمية الاحتساب والمقاصة (Core Calculation Logic):</h4>
+<pre><code>// Inside FineService.CalculateFromCardsAsync(string employeeId)
+// 1. Load Active cards ordered oldest-first (FIFO)
+var activeCards = await _cardRepo.GetAllAsync(c =&gt; c.ApplicationUserId == employeeId &amp;&amp; c.Status == CardStatus.Active);
+var green = activeCards.Where(c =&gt; c.Color == CardColor.Green).OrderBy(c =&gt; c.IssuedAt).ToList();
+var blue  = activeCards.Where(c =&gt; c.Color == CardColor.Blue).OrderBy(c =&gt; c.IssuedAt).ToList();
+var black = activeCards.Where(c =&gt; c.Color == CardColor.Black).OrderBy(c =&gt; c.IssuedAt).ToList();
+
+// 2. Offset Green vs Blue first so compensated Blue cards are never fined
+int offset = Math.Min(green.Count, blue.Count);
+foreach (var c in green.Take(offset)) c.Status = CardStatus.Settled;
+foreach (var c in blue.Take(offset))  c.Status = CardStatus.Settled;
+var netBlue = blue.Skip(offset).ToList();
+
+// 3. Calculate Black &amp; Net Blue batches against CompanySetting
+int blackBatches = black.Count / settings.BlackForFine;
+int blueBatches  = netBlue.Count / settings.BlueForFine;
+
+// 4. Create Fines + settle exact consumed cards (keep remainder Active!)
+if (blackBatches &gt; 0) { /* Create Fine(Type.Blackcard, blackBatches * settings.BlackFineAmount) &amp; settle cards */ }
+if (blueBatches &gt; 0)  { /* Create Fine(Type.Bluecard,  blueBatches  * settings.BlueFineAmount)  &amp; settle cards */ }</code></pre>
+
+        <h4>3. مميزات إضافية في موديول الغرامات (Extra Features):</h4>
+        <div class="feature-grid">
+            <div class="feature-box">
+                <strong>1. معاينة الغرامة قبل التطبيق (Dry-Run Preview)</strong>
+                Endpoint يتيح للـ Admin/Finance أو الموظف رؤية الغرامة المتوقعة من رصيد الكروت الحالي وتفاصيل المقاصة بدون تعديل قاعدة البيانات.
+            </div>
+            <div class="feature-box">
+                <strong>2. السداد المجمّع (Bulk Pay All Fines)</strong>
+                دفع جميع الغرامات المستحقة (<code>Unpaid</code> &amp; <code>Overdue</code>) للموظف في طلب واحد وتحديثها كلها إلى <code>Paid</code> ورفع الحظر دفعة واحدة.
+            </div>
+            <div class="feature-box">
+                <strong>3. جدولة تلقائية عبر Hangfire (Daily Job)</strong>
+                مهمة يومية (<code>RunDailyFineEvaluationAndOverdueCheck</code>) لتحويل الغرامات التي تخطت <code>DueDate</code> إلى <code>Overdue</code> وتطبيق الحظر وإرسال التنبيهات.
+            </div>
+            <div class="feature-box">
+                <strong>4. لوحة تحليلات الغرامات (Fine Analytics)</strong>
+                تقرير تجميعي للإدارة يوضح: إجمالي المبالغ المحصّلة والمعلقة، عدد الغرامات المتأخرة، وأعلى الأقسام من حيث الغرامات.
+            </div>
+        </div>
+
+        <h4>4. مخطط سير عملية احتساب وسداد الغرامة (Fine Flowchart):</h4>
+        <div class="flow-container">
+            <div class="flow-box"><strong>1. كروت Active</strong><br>Black / Blue / Green</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box"><strong>2. مقاصة أولاً</strong><br>Green يلغي Blue (FIFO)</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box active-amber"><strong>3. فحص الحدود</strong><br>Black&ge;30 | Blue&ge;60</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box"><strong>4. سجل Fine</strong><br>Unpaid + حظر Check-In</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box"><strong>5. السداد / الإعفاء</strong><br>رفع الحظر + إشعار</div>
+        </div>
+
+        <h4>5. واجهات الـ API المطلوبة من محمود (<code>FineController</code>):</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 9%;">Method</th>
+                    <th style="width: 31%;">Endpoint Route</th>
+                    <th style="width: 22%;">Request / Query</th>
+                    <th style="width: 20%;">Response DTO</th>
+                    <th style="width: 18%;">الصلاحية (Role)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Fine/calculate-from-cards/{employeeId}</code></td>
+                    <td>Route: <code>employeeId</code></td>
+                    <td><code>FineCalculationResultResponse</code></td>
+                    <td>Admin, Finance, HR</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Fine/preview/{employeeId}</code></td>
+                    <td>Route: <code>employeeId</code></td>
+                    <td><code>FinePreviewResponse</code></td>
+                    <td>Admin, Finance, HR, Self</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Fine/manual</code></td>
+                    <td><code>CreateManualFineRequest</code></td>
+                    <td><code>FineResponse</code></td>
+                    <td>Admin, Finance, Manager</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Fine/{id}/pay</code></td>
+                    <td><code>PayFineRequest</code></td>
+                    <td><code>FinePaymentResultResponse</code></td>
+                    <td>Employee, Finance, Admin</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Fine/pay-all</code></td>
+                    <td><code>PayFineRequest</code></td>
+                    <td><code>BulkFinePaymentResponse</code></td>
+                    <td>Employee, Finance, Admin</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-put">PUT</span></td>
+                    <td><code>/api/Fine/{id}/waive</code></td>
+                    <td><code>WaiveFineRequest</code></td>
+                    <td><code>FineResponse</code></td>
+                    <td>Admin, Finance</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Fine/my-fines</code></td>
+                    <td><code>?status=Unpaid</code></td>
+                    <td><code>List&lt;FineResponse&gt;</code></td>
+                    <td>All Authenticated (Self)</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Fine/summary</code></td>
+                    <td>JWT UserId</td>
+                    <td><code>FineSummaryResponse</code></td>
+                    <td>All Authenticated (Self)</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Fine/all</code></td>
+                    <td><code>?employeeId=&amp;status=&amp;type=</code></td>
+                    <td><code>List&lt;FineResponse&gt;</code></td>
+                    <td>Admin, Finance, HR, Manager</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Fine/analytics</code></td>
+                    <td><code>?month=&amp;year=</code></td>
+                    <td><code>FineAnalyticsResponse</code></td>
+                    <td>Admin, Finance, HR</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>6. نماذج البيانات الأساسية (DTOs) لمحمود:</h4>
+<pre><code>public class PayFineRequest
+{
+    [Required] public string Method { get; set; } = "Cash"; // Cash, SalaryDeduction, PayPal, RewardBalance
+    public string? ReferenceNote { get; set; }
+}
+
+public class CreateManualFineRequest
+{
+    [Required] public string EmployeeId { get; set; } = string.Empty;
+    [Required] [Range(1, 100000)] public decimal Amount { get; set; }
+    public SmartWorkSpaseADL.Entities.Type Type { get; set; } = SmartWorkSpaseADL.Entities.Type.Blackcard;
+    public bool BlocksCheckIn { get; set; } = true;
+    public int DueInDays { get; set; } = 7;
+    [Required] [MinLength(5)] public string Reason { get; set; } = string.Empty;
+}
+
+public class FineResponse
+{
+    public int Id { get; set; }
+    public string EmployeeId { get; set; } = string.Empty;
+    public string EmployeeName { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty;
+    public decimal Amount { get; set; }
+    public bool BlocksCheckIn { get; set; }
+    public string Status { get; set; } = string.Empty; // Unpaid, Paid, Overdue, Waived
+    public string? Method { get; set; }
+    public DateTime IssuedAt { get; set; }
+    public DateTime? DueDate { get; set; }
+    public bool PaidAt { get; set; }
+    public bool IsOverdue { get; set; }
+}
+
+public class FineSummaryResponse
+{
+    public int TotalFinesCount { get; set; }
+    public int UnpaidCount { get; set; }
+    public int OverdueCount { get; set; }
+    public decimal TotalUnpaidAmount { get; set; }
+    public decimal TotalPaidAmount { get; set; }
+    public bool IsCheckInBlocked { get; set; }
+}</code></pre>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 2: HASSAN (REWARD & INCENTIVES ENGINE)           -->
+    <!-- ======================================================== -->
+    <div class="page-break"></div>
+
+    <div class="section">
+        <div class="section-header emerald">
+            <h2>الجزء الثاني: مهام حسن — محرك المكافآت والمحفظة المالية (Reward Engine)</h2>
+            <span class="badge badge-emerald">Module: Rewards</span>
+        </div>
+
+        <p>
+            يتولى حسن بناء نظام المكافآت والحوافز المرتبط بجدول <code>Rewards</code>، لتحفيز الموظفين الملتزمين وتحويل كروتهم الخضراء الفائضة إلى رصيد مالي فعلي داخل محفظة قابلة للسحب عبر PayPal أو للاستخدام في تسوية الغرامات.
+        </p>
+
+        <h4>1. المنطق الأساسي وقواعد العمل (Core Business Logic):</h4>
+        <div class="callout success">
+            <ol style="margin: 0; padding-right: 18px;">
+                <li><strong>محرك استحقاق المكافآت من الكروت الخضراء (<code>EvaluateRewardsFromCardsAsync</code>):</strong>
+                    <ul>
+                        <li>يجلب المحرك جميع الكروت الفعالة (<code>CardStatus.Active</code>) للموظف (الخضراء والزرقاء).</li>
+                        <li><strong>أولوية المقاصة:</strong> إذا كان لدى الموظف كروت زرقاء فعالة لم تُسوَّ بعد، تُسوّى أولاً مع عدد مساوٍ من الكروت الخضراء (<code>Math.Min(Green, Blue) &rarr; CardStatus.Settled</code>)، لأن الكارت الأخضر يعادل الأزرق أولاً قبل حساب فائض المكافآت.</li>
+                        <li>يُحسب صافي الكروت الخضراء المتبقية: <code>netActiveGreen</code>.</li>
+                        <li><strong>احتساب الحِزم:</strong> عند <code>netActiveGreen &gt;= settings.GreenForReward</code> (افتراضياً 65 كارت) والتأكد أن <code>settings.RewardAmount &gt; 0</code>:
+                            <br><code>rewardBatches = netActiveGreen / settings.GreenForReward</code>.
+                        </li>
+                        <li>لكل حزمة مستحقة (أو سجل مجمّع)، يُنشأ سجل <code>Reward</code> جديد بالقيم:
+                            <code>Amount = settings.RewardAmount</code>، <code>UsedAmount = 0</code>، <code>IsClaimed = false</code>، <code>CreatedAt = DateTime.UtcNow</code>.
+                        </li>
+                        <li>تُحوّل الـ <code>rewardBatches * settings.GreenForReward</code> كارت أخضر (الأقدم أولاً) إلى <code>CardStatus.Settled</code>، وتبقى الكروت الأقل من 65 كارتاً بحالة <code>Active</code> كبداية للدورة الجديدة.</li>
+                        <li>إرسال إشعار فوري في <code>Notifications</code> للموظف بالتهنئة ولـ <code>HR / Finance</code> بالاعتماد.</li>
+                    </ul>
+                </li>
+                <li><strong>محفظة المكافآت والسحب الكلي أو الجزئي (<code>ClaimRewardAsync</code>):</strong>
+                    <ul>
+                        <li>لكل سجل مكافأة رصيد متاح: <code>RemainingAmount = Amount - UsedAmount</code>.</li>
+                        <li>يتحقق النظام أن المكافأة تخص الموظف المسجّل (<code>ApplicationUserId == currentUserId</code>)، وأن <code>!IsClaimed</code> و<code>RemainingAmount &gt; 0</code>.</li>
+                        <li>يلتزم الموظف بإدخال حساب <code>PayPalNumber</code> صالح (بحد أقصى 50 حرفاً حسب <code>RewardConfig</code>) والمبلغ المطلوب سحبه.</li>
+                        <li><strong>دعم السحب الجزئي والكلي:</strong> إذا حدد مبلغاً يجب أن يكون <code>0 &lt; RequestedAmount &lt;= RemainingAmount</code>؛ وإذا لم يحدد مبلغاً يتم سحب كامل <code>RemainingAmount</code>.</li>
+                        <li>عند التنفيذ: <code>UsedAmount += withdrawAmount</code>، وحفظ <code>PayPalNumber</code>، وإذا وصل <code>UsedAmount == Amount</code> تتحول <code>IsClaimed = true</code> تلقائياً.</li>
+                    </ul>
+                </li>
+                <li><strong>استخدام رصيد المكافأة في سداد الغرامات (<code>DeductFromWalletAsync</code>):</strong>
+                    <ul>
+                        <li>خدمة داخلية يستدعيها موديول الغرامات عند اختيار الموظف السداد بطريقة <code>"RewardBalance"</code>.</li>
+                        <li>تجمع إجمالي <code>RemainingAmount</code> من مكافآت الموظف غير المصروفة بالكامل، وإذا كان كافياً تبدأ بالخصم من الأقدم للأحدث (<strong>FIFO</strong>: <code>OrderBy(r =&gt; r.CreatedAt)</code>)، وتُحدّث <code>UsedAmount</code> و<code>IsClaimed</code> لكل سجل مستخدم داخل Transaction آمنة.</li>
+                    </ul>
+                </li>
+                <li><strong>منح مكافأة يدوية / مكافأة إنجاز مشروع (<code>CreateManualRewardAsync</code>):</strong>
+                    <ul>
+                        <li>صلاحية لـ <code>Admin / HR / Finance / Manager</code> لمنح مكافأة إضافية لموظف نشط (<code>IsActive == true</code>) مع التحقق من <code>Amount &gt; 0</code>، وإرسال إشعار له بالمبلغ الجديد.</li>
+                    </ul>
+                </li>
+                <li><strong>حساب التقدم نحو المكافأة القادمة (<code>Reward Progress Tracker</code>):</strong>
+                    <ul>
+                        <li>يعرض للموظف دائماً: عدد الكروت الخضراء الصافية الحالية، الهدف المطلوب (<code>GreenForReward = 65</code>)، نسبة التقدم المئوية، وكم كارت أخضر متبقٍ لاستحقاق المكافأة التالية.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h4>2. خوارزمية الاستحقاق والخصم بنظام FIFO (Wallet &amp; Reward Logic):</h4>
+<pre><code>// Inside RewardService.DeductFromAvailableRewardsAsync(string userId, decimal amountNeeded)
+var openRewards = (await _rewardRepo.GetAllAsync(
+    r =&gt; r.ApplicationUserId == userId &amp;&amp; !r.IsClaimed &amp;&amp; (r.Amount - r.UsedAmount) &gt; 0))
+    .OrderBy(r =&gt; r.CreatedAt)
+    .ToList();
+
+decimal totalAvailable = openRewards.Sum(r =&gt; r.Amount - r.UsedAmount);
+if (totalAvailable &lt; amountNeeded)
+    throw new InvalidOperationException($"Insufficient reward balance. Available: {totalAvailable}, Required: {amountNeeded}");
+
+decimal remainingToDeduct = amountNeeded;
+foreach (var reward in openRewards)
+{
+    if (remainingToDeduct &lt;= 0) break;
+    decimal available = reward.Amount - reward.UsedAmount;
+    decimal take = Math.Min(available, remainingToDeduct);
+
+    reward.UsedAmount += take;
+    if (reward.UsedAmount &gt;= reward.Amount)
+        reward.IsClaimed = true;
+
+    remainingToDeduct -= take;
+}
+await _rewardRepo.SaveChangesAsync();</code></pre>
+
+        <h4>3. مميزات إضافية في موديول المكافآت (Extra Features):</h4>
+        <div class="feature-grid">
+            <div class="feature-box">
+                <strong>1. السحب المجمّع من المحفظة (Claim Wallet FIFO)</strong>
+                بدلاً من سحب كل مكافأة لوحدها، يستطيع الموظف طلب سحب أي مبلغ من إجمالي رصيده المتاح (<code>POST /api/Reward/claim-wallet</code>) عبر PayPal دفعة واحدة.
+            </div>
+            <div class="feature-box">
+                <strong>2. التقييم التلقائي الجماعي + Hangfire Monthly Job</strong>
+                تشغيل التقييم لجميع الموظفين الفعالين تلقائياً نهاية كل شهر (أو يدوياً عبر <code>/evaluate-all</code>) لمنح المكافآت دون تدخل يدوي.
+            </div>
+            <div class="feature-box">
+                <strong>3. لوحة الشرف والمنافسة (Top Performers Leaderboard)</strong>
+                عرض أعلى 10 موظفين في صافي الكروت الخضراء والمكافآت المكتسبة لتحفيز الانضباط وروح المنافسة الإيجابية داخل الشركة.
+            </div>
+            <div class="feature-box">
+                <strong>4. مؤشر التقدم اللحظي (Next Reward Progress)</strong>
+                توضيح فوري للموظف في <code>/api/Reward/summary</code> بنسبة إنجازه الحالية نحو الـ 65 كارت وعدد الأيام/الكروت المتبقية للمكافأة القادمة.
+            </div>
+        </div>
+
+        <h4>4. مخطط سير عملية استحقاق وصرف المكافأة (Reward Flowchart):</h4>
+        <div class="flow-container">
+            <div class="flow-box"><strong>1. كروت Active</strong><br>Green &amp; Blue</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box"><strong>2. مقاصة الأزرق</strong><br>تصفية Green مع Blue</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box active-emerald"><strong>3. بلوغ 65 كارت</strong><br>إنشاء سجل Reward</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box"><strong>4. محفظة الرصيد</strong><br>Remaining = Amount - Used</div>
+            <div class="flow-arrow">&larr;</div>
+            <div class="flow-box"><strong>5. سحب أو تسوية</strong><br>PayPal / سداد غرامة</div>
+        </div>
+
+        <h4>5. واجهات الـ API المطلوبة من حسن (<code>RewardController</code>):</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 9%;">Method</th>
+                    <th style="width: 31%;">Endpoint Route</th>
+                    <th style="width: 22%;">Request / Query</th>
+                    <th style="width: 20%;">Response DTO</th>
+                    <th style="width: 18%;">الصلاحية (Role)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Reward/evaluate/{employeeId}</code></td>
+                    <td>Route: <code>employeeId</code></td>
+                    <td><code>RewardEvaluationResultResponse</code></td>
+                    <td>Admin, HR, Finance</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Reward/evaluate-all</code></td>
+                    <td>No Body</td>
+                    <td><code>BulkRewardEvaluationResponse</code></td>
+                    <td>Admin, HR, Finance</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Reward/manual</code></td>
+                    <td><code>CreateManualRewardRequest</code></td>
+                    <td><code>RewardResponse</code></td>
+                    <td>Admin, HR, Finance, Manager</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Reward/{id}/claim</code></td>
+                    <td><code>ClaimRewardRequest</code></td>
+                    <td><code>RewardClaimResultResponse</code></td>
+                    <td>All Authenticated (Self)</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-post">POST</span></td>
+                    <td><code>/api/Reward/claim-wallet</code></td>
+                    <td><code>ClaimWalletRequest</code></td>
+                    <td><code>WalletClaimResultResponse</code></td>
+                    <td>All Authenticated (Self)</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Reward/my-rewards</code></td>
+                    <td><code>?isClaimed=false</code></td>
+                    <td><code>List&lt;RewardResponse&gt;</code></td>
+                    <td>All Authenticated (Self)</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Reward/summary</code></td>
+                    <td>JWT UserId</td>
+                    <td><code>RewardSummaryResponse</code></td>
+                    <td>All Authenticated (Self)</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Reward/leaderboard</code></td>
+                    <td><code>?top=10</code></td>
+                    <td><code>List&lt;RewardLeaderboardResponse&gt;</code></td>
+                    <td>All Authenticated</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Reward/all</code></td>
+                    <td><code>?employeeId=&amp;isClaimed=</code></td>
+                    <td><code>List&lt;RewardResponse&gt;</code></td>
+                    <td>Admin, HR, Finance</td>
+                </tr>
+                <tr>
+                    <td><span class="http-method http-get">GET</span></td>
+                    <td><code>/api/Reward/{id}</code></td>
+                    <td>Route: <code>id</code></td>
+                    <td><code>RewardResponse</code></td>
+                    <td>Owner or Admin/HR/Finance</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>6. نماذج البيانات الأساسية (DTOs) لحسن:</h4>
+<pre><code>public class CreateManualRewardRequest
+{
+    [Required] public string EmployeeId { get; set; } = string.Empty;
+    [Required] [Range(1, 100000)] public decimal Amount { get; set; }
+    [MaxLength(50)] public string? PayPalNumber { get; set; }
+    public string? Note { get; set; }
+}
+
+public class ClaimRewardRequest
+{
+    [Required] [MaxLength(50)] public string PayPalNumber { get; set; } = string.Empty;
+    [Range(0.01, 100000)] public decimal? RequestedAmount { get; set; } // Null = Claim full remaining
+}
+
+public class RewardResponse
+{
+    public int Id { get; set; }
+    public string EmployeeId { get; set; } = string.Empty;
+    public string EmployeeName { get; set; } = string.Empty;
+    public decimal Amount { get; set; }
+    public decimal UsedAmount { get; set; }
+    public decimal RemainingAmount { get; set; } // Amount - UsedAmount
+    public string? PayPalNumber { get; set; }
+    public bool IsClaimed { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+public class RewardSummaryResponse
+{
+    public decimal TotalEarned { get; set; }
+    public decimal TotalUsed { get; set; }
+    public decimal AvailableWalletBalance { get; set; }
+    public int NetActiveGreenCards { get; set; }
+    public int GreenCardsRequiredForReward { get; set; }
+    public int CardsRemainingForNextReward { get; set; }
+    public double ProgressPercentage { get; set; }
+}</code></pre>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 3: INTEGRATION, PROGRAM.CS & ACCEPTANCE CRITERIA -->
+    <!-- ======================================================== -->
+    <div class="page-break"></div>
+
+    <div class="section">
+        <div class="section-header indigo">
+            <h2>الجزء الثالث: مصفوفة التكامل العميق والتسجيل في <code>Program.cs</code></h2>
+            <span class="badge badge-indigo">Integration &amp; DI</span>
+        </div>
+
+        <p>
+            نجاح Sprint 3 يعتمد على تكامل موديول الغرامات والمكافآت مع الكروت والحضور والرواتب بدون أي تعارض في حالة الكروت (<code>CardStatus.Settled</code>):
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 24%;">الأطراف المتكاملة</th>
+                    <th style="width: 34%;">نقطة التماس البرمجية</th>
+                    <th style="width: 42%;">السلوك البرمجي المطلوب</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>محمود &harr; AttendanceService</strong><br><span style="font-size: 7.8pt; color: #64748b;">Check-In Blocking Gate</span></td>
+                    <td>تحديث <code>CkeckFineBeforInter()</code> في <code>AttendanceRecordAndCardService</code></td>
+                    <td>حقن <code>IRepository&lt;Fine&gt;</code> أو <code>IFineService.HasBlockingFinesAsync(userId)</code> لمنع الحضور إذا كان هناك أي سجل في <code>Fines</code> حالته <code>Unpaid</code> أو <code>Overdue</code> وبه <code>BlocksCheckIn == true</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>محمود &harr; حسن</strong><br><span style="font-size: 7.8pt; color: #64748b;">Reward-to-Fine Settlement</span></td>
+                    <td>استدعاء <code>IRewardService.DeductFromAvailableRewardsAsync()</code> داخل <code>FineService.PayFineAsync()</code></td>
+                    <td>عند اختيار طريقة الدفع <code>"RewardBalance"</code>، يتم خصم مبلغ الغرامة من أقدم رصيد مكافآت متاح (FIFO) وتتحول الغرامة إلى <code>Paid</code> ويُرفع الحظر.</td>
+                </tr>
+                <tr>
+                    <td><strong>محمود &amp; حسن &harr; Cards</strong><br><span style="font-size: 7.8pt; color: #64748b;">Single Settlement Rule</span></td>
+                    <td>منع احتساب الكارت مرتين (<code>CardStatus.Settled</code>)</td>
+                    <td>المقاصة (<code>Green vs Blue</code>) تتم أولاً في كلا المحركين، ثم <code>Black</code> و <code>NetBlue</code> لـ <code>FineService</code>، و<code>NetGreen</code> لـ <code>RewardService</code>، مع تحويل الكروت المستهلكة فوراً إلى <code>Settled</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>محمود &amp; حسن &harr; Payroll</strong><br><span style="font-size: 7.8pt; color: #64748b;">Sprint 4 Readiness</span></td>
+                    <td>تجهيز البيانات لجدول <code>Payrolls</code></td>
+                    <td>غرامات السداد عبر <code>SalaryDeduction</code> ستُجمع مستقبلاً في <code>Payroll.FinesTotal</code>، والمكافآت غير المصروفة في <code>Payroll.RewardsTotal</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>كود تسجيل الـ Repositories والخدمات والـ Hangfire Jobs في <code>SmartWorkSpasePL/Program.cs</code>:</h4>
+<pre><code>// ==========================================
+// Sprint 3 Repositories &amp; Services Registration
+// ==========================================
+
+// 1. Mahmoud: Fine &amp; Disciplinary Engine
+builder.Services.AddScoped&lt;IRepository&lt;Fine&gt;, Repository&lt;Fine&gt;&gt;();
+builder.Services.AddScoped&lt;IFineService, FineService&gt;();
+
+// 2. Hassan: Reward &amp; Wallet Incentives Engine
+builder.Services.AddScoped&lt;IRepository&lt;Reward&gt;, Repository&lt;Reward&gt;&gt;();
+builder.Services.AddScoped&lt;IRewardService, RewardService&gt;();
+
+// 3. Hangfire Recurring Jobs (After app = builder.Build())
+RecurringJob.AddOrUpdate&lt;IFineService&gt;(
+    "Daily-Fine-Overdue-Check",
+    service =&gt; service.ProcessOverdueFinesAsync(),
+    "0 1 * * *", // Daily at 01:00 AM
+    new RecurringJobOptions { TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time") }
+);
+
+RecurringJob.AddOrUpdate&lt;IRewardService&gt;(
+    "Monthly-Reward-Evaluation",
+    service =&gt; service.EvaluateAllEmployeesRewardsAsync(),
+    "0 2 1 * *", // 1st of every month at 02:00 AM
+    new RecurringJobOptions { TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time") }
+);</code></pre>
+    </div>
+
+    <!-- Acceptance Criteria -->
+    <div class="section avoid-break">
+        <div class="section-header slate">
+            <h2>معايير القبول والاختبار الشاملة (Sprint 3 QA &amp; Acceptance Criteria)</h2>
+            <span class="badge badge-slate">10 Test Scenarios</span>
+        </div>
+
+        <div class="rules-list">
+            <li><strong>1. اختبار مقاصة الغرامات (Blue vs Green):</strong> موظف لديه 62 كارت أزرق و 5 كروت خضراء؛ بعد المقاصة يتبقى 57 أزرق فقط (&lt; 60)، فلا تصدر غرامة زرقاء وتتحول 5 أزرق + 5 أخضر إلى <code>Settled</code>.</li>
+            <li><strong>2. اختبار عدم إلغاء الكارت الأسود:</strong> موظف لديه 30 كارت أسود و 40 كارت أخضر؛ تصدر غرامة <code>Blackcard</code> فوراً بقيمة <code>BlackFineAmount</code> ولا تُلغى الكروت السوداء بالأخضر.</li>
+            <li><strong>3. اختبار احتساب الحِزم المتبقية:</strong> موظف لديه 65 كارت أسود (و<code>BlackForFine = 30</code>)؛ تصدر غرامة لحزمتين (60 كارت &rarr; <code>Settled</code>) وتبقى 5 كروت سوداء بحالة <code>Active</code>.</li>
+            <li><strong>4. اختبار حظر وفتح الـ Check-In:</strong> موظف لديه غرامة <code>Unpaid</code> و<code>BlocksCheckIn = true</code> يفشل طلبه لـ <code>/api/AttendanceRecordAndCard/Checkin</code>، وبمجرد سداد الغرامة ينجح Check-In مباشرة.</li>
+            <li><strong>5. اختبار التصعيد إلى Overdue:</strong> غرامة تجاوزت <code>DueDate</code> بدون دفع تتحول تلقائياً إلى <code>"Overdue"</code> ويصل إشعار للموظف.</li>
+            <li><strong>6. اختبار استحقاق المكافأة:</strong> موظف لديه 70 كارت أخضر و 0 أزرق؛ عند التقييم يُنشأ سجل <code>Reward</code> بقيمة <code>RewardAmount</code>، وتتحول 65 كارت لـ <code>Settled</code>، ويبقى 5 كروت خضراء <code>Active</code>.</li>
+            <li><strong>7. اختبار السحب الجزئي والكلي عبر PayPal:</strong> مكافأة بقيمة 1000؛ سحب الموظف 400 يصبح <code>UsedAmount = 400</code> و<code>Remaining = 600</code> و<code>IsClaimed = false</code>، وعند سحب الـ 600 المتبقية يصبح <code>IsClaimed = true</code>.</li>
+            <li><strong>8. اختبار حماية الرصيد (Over-Claim Guard):</strong> محاولة سحب مبلغ أكبر من <code>RemainingAmount</code> أو على مكافأة تخص موظفاً آخر يجب أن تُرفض فوراً مع رسالة خطأ واضحة.</li>
+            <li><strong>9. اختبار سداد الغرامة من رصيد المكافأة:</strong> موظف لديه مكافأة برصيد 500 وغرامة بقيمة 200؛ عند الدفع بـ <code>Method = "RewardBalance"</code> تُسدد الغرامة ويُخصم 200 من <code>UsedAmount</code> بنظام FIFO.</li>
+            <li><strong>10. اختبار الإشعارات ومؤشر التقدم:</strong> كل عملية إصدار غرامة أو استحقاق مكافأة أو سداد تُنشئ سجلاً في <code>Notifications</code>، ويعرض <code>/api/Reward/summary</code> النسبة المئوية الصحيحة للمكافأة القادمة.</li>
+        </div>
+    </div>
+
+</body>
+</html>

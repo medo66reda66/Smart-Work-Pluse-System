@@ -5,9 +5,9 @@
 namespace SmartWorkSpaseADL.Migrations
 {
     /// <inheritdoc />
+
     public partial class aftervesionOne : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterColumn<decimal>(
@@ -19,23 +19,10 @@ namespace SmartWorkSpaseADL.Migrations
                 nullable: false,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(18,2)");
-
-            migrationBuilder.AddColumn<string>(
-                name: "Reason",
-                table: "OvertimeSessions",
-                type: "nvarchar(500)",
-                maxLength: 500,
-                nullable: false,
-                defaultValue: "");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "Reason",
-                table: "OvertimeSessions");
-
             migrationBuilder.AlterColumn<decimal>(
                 name: "RatePerMinute",
                 table: "OvertimeSessions",
@@ -48,3 +35,4 @@ namespace SmartWorkSpaseADL.Migrations
         }
     }
 }
+

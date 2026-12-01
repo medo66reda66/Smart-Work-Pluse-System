@@ -17,7 +17,6 @@ namespace SmartWorkSpaseADL.Entities
     {
         Unpaid = 1,
         Paid = 2,
-        Overdue = 3
     }
     public class Fine
     {
@@ -27,7 +26,7 @@ namespace SmartWorkSpaseADL.Entities
         public Type Type { get; set; } 
         public decimal Amount { get; set; }
         public bool BlocksCheckIn { get; set; }
-        public string Status { get; set; } 
+        public FineStatus Status { get; set; } 
         public string? Method { get; set; }
         public DateTime IssuedAt { get; set; }
         public DateTime? DueDate { get; set; }

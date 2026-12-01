@@ -23,8 +23,9 @@ namespace SmartWorkSpasePLL.Services.Classes
        private readonly IRepository<Notification> _notification;
         private readonly ICompanySettingService _company;
         private readonly UserManager<Applicationuser> _userManager;
+        private readonly IRepository<Fine> _finerepository;
 
-        public AttendanceRecordAndCardService(IRepository<AttendanceRecord> attendanceRecordRepository, IRepository<Card> card, ICompanySettingService company, UserManager<Applicationuser> userManager, IRepository<Notification> notification, IAttendanceRecordRepository attendanceRecord)
+        public AttendanceRecordAndCardService(IRepository<AttendanceRecord> attendanceRecordRepository, IRepository<Card> card, ICompanySettingService company, UserManager<Applicationuser> userManager, IRepository<Notification> notification, IAttendanceRecordRepository attendanceRecord, IRepository<Fine> finerepository)
         {
             _attendanceRecordRepository = attendanceRecordRepository;
             _card = card;
@@ -32,6 +33,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             _userManager = userManager;
             _notification = notification;
             _attendanceRecord = attendanceRecord;
+            _finerepository = finerepository;
         }
 
         public async Task<List<AttendanceRecordResponse>> GetAllAttendanceRecord(string userId)
@@ -96,16 +98,25 @@ namespace SmartWorkSpasePLL.Services.Classes
             return true;
         }
 
-        public async Task<bool> CkeckFineBeforInter(string userId)
+        public async Task<(bool,Fine?)> CkeckFineBeforInter(string userId)
         {
-            var card = await _card.GetAllAsync(e => e.ApplicationUserId == userId && e.Color == CardColor.Black);
-            var company =await _company.GetCompanySettingByIdAsync(1);
+            var company = await _company.GetCompanySettingByIdAsync(1);
+            if (company == null)
+                throw new ArgumentException("Company settings not found");
 
-            if (card.Count >= company.BlackForFine)
+            if (company.RequireFinePaymentBeforeCheckIn)
             {
-                return false;
+                var fine =await _finerepository.GetByIdAsync(e=>e.ApplicationUserId == userId && e.BlocksCheckIn == true && e.Status == FineStatus.Unpaid);
+                if (fine != null)
+                {
+                    return (false,fine);
+                }
+                return (true,null);
             }
-            return true;
+            else
+            {
+                return (true,null);
+            }
         }
 
         public async Task<(AttendanceStatus Status, bool IsLeaveDay)> GetAbsenceStatus(string userId)
@@ -280,7 +291,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             }
            
             var ckeckFineBeforInter =await CkeckFineBeforInter(userId);
-            if(!ckeckFineBeforInter)
+            if(!ckeckFineBeforInter.Item1)
             {
                 return new CheckinResponse { CheckFineBeforeEnter = false };
             }
@@ -310,9 +321,10 @@ namespace SmartWorkSpasePLL.Services.Classes
             {
                 CheckclosedCheckin = checkclosedCheckin,
                 CheckInOncePerDay = checkInOncePerDa,
-                CheckFineBeforeEnter = ckeckFineBeforInter,
+                CheckFineBeforeEnter = ckeckFineBeforInter.Item1,
                 AttendanceRecord = createAttendanceRecord,
-                Cards = createCards
+                Cards = createCards,
+                Fine = ckeckFineBeforInter.Item2,
             };
         }
         public async Task RunDailyCheckin()
