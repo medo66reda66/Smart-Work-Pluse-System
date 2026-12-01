@@ -14,10 +14,11 @@ namespace SmartWorkSpasePL.Controllers
     public class AttendanceRecordAndCardController : ControllerBase
     {
         private readonly IAttendanceRecordAndCardService _attendanceService;
-
-        public AttendanceRecordAndCardController(IAttendanceRecordAndCardService attendanceService)
+        private readonly IfineService _fineService;
+        public AttendanceRecordAndCardController(IAttendanceRecordAndCardService attendanceService, IfineService fineService)
         {
             _attendanceService = attendanceService;
+            _fineService = fineService;
         }
 
         [HttpGet("GetAllAttendanceRecords")]
@@ -79,6 +80,7 @@ namespace SmartWorkSpasePL.Controllers
 
             var result = await _attendanceService.Checkin(userId);
 
+
             if (result.CheckclosedCheckin == false)
             {
                 return BadRequest(new
@@ -101,7 +103,7 @@ namespace SmartWorkSpasePL.Controllers
             {
                 return BadRequest(new
                 {
-                    Message = "You have collected 30 black cards. A fine has been applied to your account. Please pay the fine before checking in."
+                    Message = $"You have collected black cards. A fine has been applied to your account. Please pay the fine:{result.Fine} before checking in."
                 });
             }
 
@@ -142,6 +144,9 @@ namespace SmartWorkSpasePL.Controllers
                 IssuedAt = c.IssuedAt
             }).ToList();
 
+            await _fineService.AddFine(userId);
+            var warningMessage = await _fineService.CheckFineWarning(userId);
+
             return Ok(new
             {
                 Success = true,
@@ -155,6 +160,7 @@ namespace SmartWorkSpasePL.Controllers
                     Status = result.AttendanceRecord.Status
                 },
                 Cards = cardsResponse,
+                WarningMessage = warningMessage
             });
         }
 

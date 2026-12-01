@@ -314,10 +314,9 @@ namespace SmartWorkSpaseADL.Migrations
                     b.Property<int>("AttendanceRecordId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Color")
-                        .IsRequired()
+                    b.Property<int>("Color")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("IssuedAt")
                         .HasColumnType("datetime2");
@@ -446,9 +445,8 @@ namespace SmartWorkSpaseADL.Migrations
                     b.Property<bool>("PaidAt")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<int>("Type")
                         .HasColumnType("int");

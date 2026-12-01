@@ -40,7 +40,7 @@ namespace SmartWorkSpasePL
             );
 
             // Identity
-            builder.Services.AddIdentity<Applicationuser, IdentityRole>(options =>
+            
             // Company Settings
             builder.Services.AddScoped<
                 IRepository<CompanySetting>,
@@ -65,9 +65,8 @@ namespace SmartWorkSpasePL
 
             // Overtime Service
             builder.Services.AddScoped< IOvertimeSessionService, OvertimeSessionService >();
-
             // Development
-            builder.Services.AddIdentity<Applicationuser, IdentityRole>(option =>
+            builder.Services.AddIdentity<Applicationuser, IdentityRole>(options =>
             {
                 options.Password.RequireDigit = false;
                 options.Password.RequiredLength = 6;
@@ -116,6 +115,8 @@ namespace SmartWorkSpasePL
             builder.Services.AddScoped<IRepository<AttendanceRecord>, Repository<AttendanceRecord>>();
             builder.Services.AddScoped<ICardService, CardService>();
             builder.Services.AddScoped<IAttendanceRecordRepository, AttendanceRecordRepository>();
+            builder.Services.AddScoped<IfineService, FineService>();
+            builder.Services.AddScoped<IRepository<Fine>, Repository<Fine>>();
 
             // JWT Authentication
             builder.Services.AddAuthentication(options =>
