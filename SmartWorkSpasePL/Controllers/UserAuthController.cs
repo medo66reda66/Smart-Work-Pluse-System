@@ -27,7 +27,7 @@ namespace SmartWorkSpasePL.Controllers
 
         [HttpPost("register")]
         [Authorize(Roles = ($"{DS.HR_ROLE} , {DS.ADMIN_ROLE}"))]
-        public  async Task<IActionResult> UserRegister([FromQuery] RegisterUserRequest userRequest)
+        public  async Task<IActionResult> UserRegister([FromForm] RegisterUserRequest userRequest)
         {
             var result =await _applicationuserAuth.RegisterUserAsync(userRequest);
             
@@ -37,7 +37,7 @@ namespace SmartWorkSpasePL.Controllers
 
         [HttpPost]
         [Route("login")]
-        public async Task<IActionResult> UserLogin([FromQuery] LoginRequest loginUserRequest)
+        public async Task<IActionResult> UserLogin([FromBody] LoginRequest loginUserRequest)
         {
             var result = await _applicationuserAuth.LoginUserAsync(loginUserRequest);
             if (result == null)

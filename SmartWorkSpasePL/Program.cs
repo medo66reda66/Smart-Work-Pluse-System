@@ -116,6 +116,7 @@ namespace SmartWorkSpasePL
             builder.Services.AddScoped<ICardService, CardService>();
             builder.Services.AddScoped<IAttendanceRecordRepository, AttendanceRecordRepository>();
             builder.Services.AddScoped<IfineService, FineService>();
+            builder.Services.AddScoped<IMnagerServise, MnagerServise>();
             builder.Services.AddScoped<IRepository<Fine>, Repository<Fine>>();
 
             // JWT Authentication

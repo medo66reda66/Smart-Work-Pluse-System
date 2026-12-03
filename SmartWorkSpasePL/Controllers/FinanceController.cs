@@ -64,5 +64,55 @@ namespace SmartWorkSpasePL.Controllers
             }
             return Ok("Basic salary updated successfully.");
         }
+
+        [HttpPut("PaidFine/{userid}")]
+        public async Task<IActionResult> PaidFine(string userid)
+        {
+            var result = await _financeService.PaidFine(userid);
+
+            if (!result)
+                return NotFound(new
+                {
+                    message = "No unpaid fine found for this user."
+                });
+
+            return Ok(new
+            {
+                message = "Fine paid successfully."
+            });
+        }
+
+        // Show All Fines
+        [HttpGet("ShowAllFines")]
+        public async Task<IActionResult> ShowAllFines(
+            [FromQuery] string? username,
+            [FromQuery] string? type,
+            [FromQuery] string? status,
+            [FromQuery] DateTime? date)
+        {
+            var result = await _financeService.ShowAllFines(
+                username,
+                type,
+                status,
+                date);
+
+            return Ok(result);
+        }
+
+        // Show Fine By ID
+        [HttpGet("ShowFineById/{id}")]
+        public async Task<IActionResult> ShowFineById(int id)
+        {
+            var result = await _financeService.ShowFineById(id);
+
+            if (result == null)
+                return NotFound(new
+                {
+                    message = "Fine not found."
+                });
+
+            return Ok(result);
+        }
+
     }
 }
