@@ -1,12 +1,15 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartWorkSpasePLL.Dtos.Request;
 using SmartWorkSpasePLL.Services.Interfaces;
+using SmartWorkSpasePLL.Utilise;
 
 namespace SmartWorkSpasePL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(DS.ADMIN_ROLE)]
     public class CompanySettingController : ControllerBase
     {
         private readonly ICompanySettingService _companySettingService;

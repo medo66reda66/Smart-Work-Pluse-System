@@ -1,5 +1,6 @@
 ﻿using SmartWorkSpaseADL.Entities;
 using SmartWorkSpaseADL.Entities.DAL.Entities;
+using SmartWorkSpasePLL.Dtos.Respons;
 using SmartWorkSpasePLL.Services.Classes;
 using SmartWorkSpasePLL.Utilise;
 using System;
@@ -19,9 +20,9 @@ namespace SmartWorkSpasePLL.Services.Interfaces
 
         Task<bool> AddFine(string userid);
 
-        Task<bool> PaidFine(string userid);
 
         Task<Notification> CheckFineWarning(string userid);
+     
 
 
     }

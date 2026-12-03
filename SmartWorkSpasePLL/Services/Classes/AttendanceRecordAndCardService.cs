@@ -17,10 +17,10 @@ namespace SmartWorkSpasePLL.Services.Classes
 {
     public class AttendanceRecordAndCardService : IAttendanceRecordAndCardService
     {
-       private readonly IRepository<AttendanceRecord> _attendanceRecordRepository;
+        private readonly IRepository<AttendanceRecord> _attendanceRecordRepository;
         private readonly IAttendanceRecordRepository _attendanceRecord;
-       private readonly IRepository<Card> _card;
-       private readonly IRepository<Notification> _notification;
+        private readonly IRepository<Card> _card;
+        private readonly IRepository<Notification> _notification;
         private readonly ICompanySettingService _company;
         private readonly UserManager<Applicationuser> _userManager;
         private readonly IRepository<Fine> _finerepository;

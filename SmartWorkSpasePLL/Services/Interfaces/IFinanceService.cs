@@ -1,4 +1,5 @@
 ﻿using SmartWorkSpaseADL.Entities;
+using SmartWorkSpasePLL.Dtos.Respons;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +13,9 @@ namespace SmartWorkSpasePLL.Services.Interfaces
         Task<List<Notification>> GetAllNotification(string userId);
         Task<Notification> GetNotificationById(int id, string userId);
         Task<bool> AddBasicSalaryToUser(string userId, string financeUserId, decimal basicSalary);
+
+        Task<bool> PaidFine(string userid);
+        Task<List<FineAllResponse>> ShowAllFines(string? username, string? type, string? status, DateTime? date);
+        Task<FineAllResponse?> ShowFineById(int id);
     }
 }

@@ -2,8 +2,10 @@
 using Microsoft.AspNetCore.Identity;
 using SmartWorkSpaseADL.Entities;
 using SmartWorkSpaseADL.Repositories.Interfaces;
+using SmartWorkSpasePLL.Dtos.Respons;
 using SmartWorkSpasePLL.Services.Interfaces;
 using SmartWorkSpasePLL.Utilise;
+using Umbraco.Core.Deploy;
 
 namespace SmartWorkSpasePLL.Services.Classes
 {
@@ -188,53 +190,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             return blueResult && blackResult;
         }
 
-        public async Task<bool> PaidFine(string userid)
-        {
-            var unpaidfine = await _repository.GetByIdAsync(e =>
-                e.ApplicationUserId == userid &&
-                e.Status == FineStatus.Unpaid);
-
-            if (unpaidfine == null)
-                return false;
-
-            var user = await _userManager.FindByIdAsync(userid);
-
-            if (user == null)
-                throw new ArgumentException("user is null");
-
-            unpaidfine.Status = FineStatus.Paid;
-            unpaidfine.PaidAt = true;
-            unpaidfine.BlocksCheckIn = false;
-
-            await _repository.SaveChangesAsync();
-
-            var hrUsers = await _userManager.GetUsersInRoleAsync(DS.HR_ROLE);
-
-            foreach (var item in hrUsers)
-            {
-                var notif = new Notification
-                {
-                    ApplicationUserId = item.Id,
-                    RelatedUserId = userid,
-                    Type = "FinePaid",
-
-                    Message = $"Fine Paid Successfully! " +
-                              $"Employee: {user.FullName}. " +
-                              $"Fine Type: {unpaidfine.Type}. " +
-                              $"Fine Amount: {unpaidfine.Amount}. " +
-                              $"Status: Paid.",
-
-                    IsRead = false,
-                    CreatedAt = DateTime.UtcNow
-                };
-
-                _notification.Add(notif);
-            }
-
-            await _notification.SaveChangesAsync();
-
-            return true;
-        }
+       
         private async Task<Notification> SendFineWarningNotification(
             string userid,
             CardColor color,
@@ -310,6 +266,7 @@ namespace SmartWorkSpasePLL.Services.Classes
 
             return null;
         }
+      
 
     }
 }

@@ -45,5 +45,94 @@ namespace SmartWorkSpasePL.Controllers
             return Ok(notification);
         }
 
+        [HttpGet("ShowAllAttendanceRecords")]
+        public async Task<IActionResult> ShowAllAttendanceRecord(
+            string? username,
+            DateTime? date,
+            bool? isLeaveDay)
+        {
+            var records = await _hrService.ShowAllAttendanceRecord(
+                username, date, isLeaveDay);
+
+            if (records == null || !records.Any())
+            {
+                return NotFound(new
+                {
+                    Message = "No attendance records found."
+                });
+            }
+
+            return Ok(new
+            {
+                Message = "Attendance records retrieved successfully.",
+                Data = records
+            });
+        }
+
+        [HttpGet("ShowAttendanceRecordById/{id}")]
+        public async Task<IActionResult> ShowAttendanceRecordById(int id)
+        {
+            var record = await _hrService.ShowAttendanceRecordById(id);
+
+            if (record == null)
+            {
+                return NotFound(new
+                {
+                    Message = "Attendance record not found."
+                });
+            }
+
+            return Ok(new
+            {
+                Message = "Attendance record retrieved successfully.",
+                Data = record
+            });
+        }
+
+        [HttpGet("ShowAllCards")]
+        public async Task<IActionResult> ShowAllCard(
+            string? username,
+            string? color,
+            string? status,
+            DateTime? date)
+        {
+            var cards = await _hrService.ShowAllCard(
+                username, color, status, date);
+
+            if (cards == null || !cards.Any())
+            {
+                return NotFound(new
+                {
+                    Message = "No cards found."
+                });
+            }
+
+            return Ok(new
+            {
+                Message = "Cards retrieved successfully.",
+                Data = cards
+            });
+        }
+
+        [HttpGet("ShowCardById/{id}")]
+        public async Task<IActionResult> ShowCardById(int id)
+        {
+            var card = await _hrService.ShowCardById(id);
+
+            if (card == null)
+            {
+                return NotFound(new
+                {
+                    Message = "Card not found."
+                });
+            }
+
+            return Ok(new
+            {
+                Message = "Card retrieved successfully.",
+                Data = card
+            });
+        }
+
     }
 }
