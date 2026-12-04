@@ -197,5 +197,6 @@ namespace SmartWorkSpasePLL.Services.Classes
                 PaidAt = fine.PaidAt
             };
         }
+
     }
 }

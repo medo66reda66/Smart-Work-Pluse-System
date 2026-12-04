@@ -141,7 +141,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             else if (time > company.WorkEndTime.Subtract(TimeSpan.FromHours(1)) && time < company.WorkEndTime)
             {
                 var last30Records = await _attendanceRecord.GetLast30RecordsAsync(userId);
-                           
+
                 var countIsLeaveDay = last30Records.Count(e => e.IsLeaveDay == true);
 
                 if (countIsLeaveDay >= 3)
