@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿
+using Microsoft.AspNetCore.Identity;
 using SmartWorkSpaseADL.Entities;
 using SmartWorkSpaseADL.Repositories.Interfaces;
 using SmartWorkSpasePLL.Dtos.Respons;
@@ -17,41 +18,57 @@ namespace SmartWorkSpasePLL.Services.Classes
     {
         private readonly IRepository<SmartWorkSpaseADL.Entities.Notification> _notificationRepository;
         private readonly UserManager<Applicationuser> _userManager;
-        private readonly IRepository<Fine> _repository;     
+        private readonly IRepository<Fine> _repository;
 
-        public FinanceService(IRepository<SmartWorkSpaseADL.Entities.Notification> notificationRepository, UserManager<Applicationuser> userManager, IRepository<Fine> repository)
+        public FinanceService(
+            IRepository<SmartWorkSpaseADL.Entities.Notification> notificationRepository,
+            UserManager<Applicationuser> userManager,
+            IRepository<Fine> repository)
         {
             _notificationRepository = notificationRepository;
             _userManager = userManager;
             _repository = repository;
         }
+
         public async Task<List<SmartWorkSpaseADL.Entities.Notification>> GetAllNotification(string userId)
         {
-            var AllNotifications =await _notificationRepository.GetAllAsync(n => n.ApplicationUserId == userId);
+            var AllNotifications = await _notificationRepository.GetAllAsync(
+                n => n.ApplicationUserId == userId);
+
             return AllNotifications.ToList();
         }
-        public async Task<SmartWorkSpaseADL.Entities.Notification> GetNotificationById(int id ,string userId)
+
+        public async Task<SmartWorkSpaseADL.Entities.Notification> GetNotificationById(int id, string userId)
         {
-            var notification = await _notificationRepository.GetByIdAsync(n => n.Id == id && n.ApplicationUserId == userId);
+            var notification = await _notificationRepository.GetByIdAsync(
+                n => n.Id == id && n.ApplicationUserId == userId);
+
             notification.IsRead = true;
             await _notificationRepository.SaveChangesAsync();
+
             return notification;
         }
 
-        public async Task<bool> AddBasicSalaryToUser(string userId,string financeUserId, decimal basicSalary)
+        public async Task<bool> AddBasicSalaryToUser(string userId, string financeUserId, decimal basicSalary)
         {
-            var user =await _userManager.FindByIdAsync(userId);
+            var user = await _userManager.FindByIdAsync(userId);
+
             if (user == null)
             {
                 return false;
             }
+
             user.BasicSalary = basicSalary;
-            var result =await _userManager.UpdateAsync(user);
+
+            var result = await _userManager.UpdateAsync(user);
+
             var HRUser = await _userManager.GetUsersInRoleAsync(DS.HR_ROLE);
+
             if (HRUser == null)
             {
                 return false;
             }
+
             foreach (var hruser in HRUser)
             {
                 var notification = new SmartWorkSpaseADL.Entities.Notification
@@ -62,14 +79,16 @@ namespace SmartWorkSpasePLL.Services.Classes
                     IsRead = false,
                     CreatedAt = DateTime.UtcNow,
                     RelatedUserId = financeUserId
-
                 };
+
                 _notificationRepository.Add(notification);
             }
-        
+
             await _notificationRepository.SaveChangesAsync();
+
             return result.Succeeded;
         }
+
         public async Task<bool> PaidFine(string userid)
         {
             var unpaidfine = await _repository.GetByIdAsync(e =>
@@ -117,7 +136,12 @@ namespace SmartWorkSpasePLL.Services.Classes
 
             return true;
         }
-        public async Task<List<FineAllResponse>> ShowAllFines(string? username, string? type, string? status, DateTime? date)
+
+        public async Task<List<FineAllResponse>> ShowAllFines(
+            string? username,
+            string? type,
+            string? status,
+            DateTime? date)
         {
             var fines = await _repository.GetAllAsync(
                 orderBy: q => q.OrderByDescending(f => f.IssuedAt),
@@ -132,13 +156,16 @@ namespace SmartWorkSpasePLL.Services.Classes
             {
                 fines = fines
                     .Where(f => f.ApplicationUser != null &&
-                                f.ApplicationUser.FullName.Contains(username, StringComparison.OrdinalIgnoreCase))
+                                f.ApplicationUser.FullName.Contains(
+                                    username,
+                                    StringComparison.OrdinalIgnoreCase))
                     .ToList();
             }
 
             if (!string.IsNullOrWhiteSpace(type))
             {
-                if (!Enum.TryParse<SmartWorkSpaseADL.Entities.Type>(type, true, out var parsedType) ||
+                if (!Enum.TryParse<SmartWorkSpaseADL.Entities.Type>(
+                        type, true, out var parsedType) ||
                     !Enum.IsDefined(parsedType))
                 {
                     return new List<FineAllResponse>();
@@ -181,11 +208,13 @@ namespace SmartWorkSpasePLL.Services.Classes
 
             return MapFineResponse(fine);
         }
+
         private static FineAllResponse MapFineResponse(Fine fine)
         {
             return new FineAllResponse
             {
                 Id = fine.Id,
+                UserId = fine.ApplicationUserId,
                 userFullName = fine.ApplicationUser?.FullName ?? string.Empty,
                 Type = fine.Type.ToString(),
                 Amount = fine.Amount,
@@ -197,6 +226,5 @@ namespace SmartWorkSpasePLL.Services.Classes
                 PaidAt = fine.PaidAt
             };
         }
-
     }
 }

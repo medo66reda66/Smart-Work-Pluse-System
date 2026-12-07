@@ -424,6 +424,7 @@ namespace SmartWorkSpaseADL.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ApplicationUserId")
@@ -445,6 +446,9 @@ namespace SmartWorkSpaseADL.Migrations
                     b.Property<bool>("PaidAt")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("PayrollId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -454,6 +458,8 @@ namespace SmartWorkSpaseADL.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ApplicationUserId");
+
+                    b.HasIndex("PayrollId");
 
                     b.ToTable("Fines");
                 });
@@ -526,6 +532,9 @@ namespace SmartWorkSpaseADL.Migrations
                     b.Property<bool>("IsHoliday")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("PayrollId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ProjectId")
                         .HasColumnType("int");
 
@@ -538,7 +547,7 @@ namespace SmartWorkSpaseADL.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<DateTime>("StartedAt")
+                    b.Property<DateTime?>("StartedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
@@ -549,6 +558,8 @@ namespace SmartWorkSpaseADL.Migrations
                     b.HasIndex("ApprovedById");
 
                     b.HasIndex("EmployeeId");
+
+                    b.HasIndex("PayrollId");
 
                     b.HasIndex("ProjectId");
 
@@ -567,25 +578,54 @@ namespace SmartWorkSpaseADL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<decimal>("BaseSalary")
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ApprovedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<decimal>("AttendanceDeductions")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("BaseSalary")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("FinesTotal")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<bool>("IsPaid")
-                        .HasColumnType("bit");
+                    b.Property<decimal>("GrossSalary")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Month")
                         .HasColumnType("int");
 
                     b.Property<decimal>("NetSalary")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("OvertimeTotal")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<DateTime?>("PaidAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal>("RewardsTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalDeductions")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Year")
@@ -593,7 +633,10 @@ namespace SmartWorkSpaseADL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ApplicationuserId");
+                    b.HasIndex("ApprovedById");
+
+                    b.HasIndex("ApplicationuserId", "Year", "Month")
+                        .IsUnique();
 
                     b.ToTable("Payrolls");
                 });
@@ -694,19 +737,14 @@ namespace SmartWorkSpaseADL.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool>("IsClaimed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("PayPalNumber")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<decimal>("UsedAmount")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<int?>("PayrollId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ApplicationUserId");
+
+                    b.HasIndex("PayrollId");
 
                     b.ToTable("Rewards");
                 });
@@ -810,7 +848,14 @@ namespace SmartWorkSpaseADL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SmartWorkSpaseADL.Entities.Payroll", "Payroll")
+                        .WithMany("Fines")
+                        .HasForeignKey("PayrollId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ApplicationUser");
+
+                    b.Navigation("Payroll");
                 });
 
             modelBuilder.Entity("SmartWorkSpaseADL.Entities.Notification", b =>
@@ -844,6 +889,11 @@ namespace SmartWorkSpaseADL.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("SmartWorkSpaseADL.Entities.Payroll", "Payroll")
+                        .WithMany("OvertimeSessions")
+                        .HasForeignKey("PayrollId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("SmartWorkSpaseADL.Entities.Project", "Project")
                         .WithMany("OvertimeSessions")
                         .HasForeignKey("ProjectId")
@@ -854,6 +904,8 @@ namespace SmartWorkSpaseADL.Migrations
 
                     b.Navigation("Employee");
 
+                    b.Navigation("Payroll");
+
                     b.Navigation("Project");
                 });
 
@@ -862,10 +914,17 @@ namespace SmartWorkSpaseADL.Migrations
                     b.HasOne("SmartWorkSpaseADL.Entities.Applicationuser", "Applicationuser")
                         .WithMany("Payrolls")
                         .HasForeignKey("ApplicationuserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("SmartWorkSpaseADL.Entities.Applicationuser", "ApprovedBy")
+                        .WithMany()
+                        .HasForeignKey("ApprovedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Applicationuser");
+
+                    b.Navigation("ApprovedBy");
                 });
 
             modelBuilder.Entity("SmartWorkSpaseADL.Entities.Project", b =>
@@ -905,7 +964,14 @@ namespace SmartWorkSpaseADL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SmartWorkSpaseADL.Entities.Payroll", "Payroll")
+                        .WithMany("Rewards")
+                        .HasForeignKey("PayrollId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ApplicationUser");
+
+                    b.Navigation("Payroll");
                 });
 
             modelBuilder.Entity("SmartWorkSpaseADL.Entities.Applicationuser", b =>
@@ -936,6 +1002,15 @@ namespace SmartWorkSpaseADL.Migrations
             modelBuilder.Entity("SmartWorkSpaseADL.Entities.AttendanceRecord", b =>
                 {
                     b.Navigation("Cards");
+                });
+
+            modelBuilder.Entity("SmartWorkSpaseADL.Entities.Payroll", b =>
+                {
+                    b.Navigation("Fines");
+
+                    b.Navigation("OvertimeSessions");
+
+                    b.Navigation("Rewards");
                 });
 
             modelBuilder.Entity("SmartWorkSpaseADL.Entities.Project", b =>

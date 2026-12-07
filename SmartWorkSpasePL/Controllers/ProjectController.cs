@@ -83,6 +83,26 @@ namespace SmartWorkSpasePL.Controllers
             }
         }
 
+        // GET: api/Project/1/members
+        [HttpGet("{id:int}/members")]
+        [Authorize(Roles = $"{DS.MANAGER_ROLE}")]
+        public async Task<IActionResult> GetProjectMembers(int id)
+        {
+            try
+            {
+                var result = await _projectService.GetProjectMembersAsync(id);
+                return Ok(result);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+        }
+
         // PUT: api/Project/1/status
         [HttpPut("{id:int}/status")]
         [Authorize(Roles = $"{DS.ADMIN_ROLE},{DS.MANAGER_ROLE}")]
@@ -92,7 +112,9 @@ namespace SmartWorkSpasePL.Controllers
         {
             try
             {
-                var result = await _projectService.UpdateProjectStatusAsync(id, request);
+                var result = await _projectService.UpdateProjectStatusAsync(
+                    id, request);
+
                 return Ok(result);
             }
             catch (ArgumentException ex)

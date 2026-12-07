@@ -25,7 +25,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             _userManager = userManager;
         }
 
-        // Create a new task
+        // 1. Create a new task
         public async Task<ProjectTaskResponse> CreateProjectTaskAsync(
             CreateProjectTaskRequest request,
             string currentUserId)
@@ -51,7 +51,12 @@ namespace SmartWorkSpasePLL.Services.Classes
             if (project == null)
                 throw new KeyNotFoundException("Project not found.");
 
-            // Only the project leader or a manager can create tasks
+            // A cancelled project must be reopened manually first.
+            if (project.Status == ProjectStatus.Cancelled)
+                throw new InvalidOperationException(
+                    "Cannot add tasks to a cancelled project. The project manager must change its status first.");
+
+            // Only the project leader or a manager can create tasks.
             var currentUser = await _userManager.FindByIdAsync(currentUserId);
 
             if (currentUser == null)
@@ -60,7 +65,9 @@ namespace SmartWorkSpasePLL.Services.Classes
             var currentUserRoles = await _userManager.GetRolesAsync(currentUser);
 
             bool isManager = currentUserRoles.Any(role =>
-                string.Equals(role, DS.MANAGER_ROLE,
+                string.Equals(
+                    role,
+                    DS.MANAGER_ROLE,
                     StringComparison.OrdinalIgnoreCase));
 
             bool isProjectLeader = project.LeaderId == currentUserId;
@@ -69,7 +76,7 @@ namespace SmartWorkSpasePLL.Services.Classes
                 throw new UnauthorizedAccessException(
                     "Only the project manager or project leader can create tasks.");
 
-            // Validate assigned employee
+            // Validate assigned employee.
             var assignedEmployee = await _userManager.FindByIdAsync(
                 request.AssignedToId);
 
@@ -84,7 +91,9 @@ namespace SmartWorkSpasePLL.Services.Classes
                 await _userManager.GetRolesAsync(assignedEmployee);
 
             bool isEmployee = assignedEmployeeRoles.Any(role =>
-                string.Equals(role, DS.EMPLOYEE_ROLE,
+                string.Equals(
+                    role,
+                    DS.EMPLOYEE_ROLE,
                     StringComparison.OrdinalIgnoreCase));
 
             if (!isEmployee)
@@ -101,13 +110,18 @@ namespace SmartWorkSpasePLL.Services.Classes
                 DueDate = request.DueDate
             };
 
+            // Adding a new task makes the project InProgress.
+            project.Status = ProjectStatus.InProgress;
+
+            _projectRepository.Update(project);
             _taskRepository.Add(task);
+
             await _taskRepository.SaveChangesAsync();
 
             return await MapToResponseAsync(task);
         }
 
-        // Update task progress
+        // 2. Update task progress
         public async Task<ProjectTaskResponse> UpdateTaskProgressAsync(
             int id,
             UpdateTaskProgressRequest request,
@@ -133,7 +147,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             if (task == null)
                 throw new KeyNotFoundException("Task not found.");
 
-            // Only the assigned employee can update progress
+            // Only the assigned employee can update progress.
             if (task.AssignedToId != currentUserId)
                 throw new UnauthorizedAccessException(
                     "You can only update tasks assigned to you.");
@@ -141,7 +155,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             task.PercentComplete = request.PercentComplete;
             task.Notes = request.Notes;
 
-            // Update task status automatically
+            // Update task status automatically.
             if (task.PercentComplete == 0)
                 task.Status = SmartWorkSpaseADL.Entities.TaskStatus.ToDo.ToString();
             else if (task.PercentComplete < 100)
@@ -152,7 +166,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             _taskRepository.Update(task);
             await _taskRepository.SaveChangesAsync();
 
-            // Check whether all project tasks are completed
+            // Check whether all project tasks are completed.
             var projectTasks = await _taskRepository.GetAllAsync(
                 t => t.ProjectId == task.ProjectId);
 
@@ -162,7 +176,9 @@ namespace SmartWorkSpasePLL.Services.Classes
                 var project = await _projectRepository.GetByIdAsync(
                     p => p.Id == task.ProjectId);
 
+                // Never automatically change a Cancelled project.
                 if (project != null &&
+                    project.Status != ProjectStatus.Cancelled &&
                     project.Status != ProjectStatus.Completed)
                 {
                     project.Status = ProjectStatus.Completed;
@@ -175,7 +191,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             return await MapToResponseAsync(task);
         }
 
-        // Get tasks assigned to the current employee
+        // 3. Get tasks assigned to the current employee
         public async Task<List<ProjectTaskResponse>> GetMyTasksAsync(
             string currentUserId)
         {
@@ -195,7 +211,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             return result;
         }
 
-        // Get all tasks belonging to a project
+        // 4. Get all tasks belonging to a project
         public async Task<List<ProjectTaskResponse>> GetProjectTasksAsync(
             int projectId)
         {
@@ -221,7 +237,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             return result;
         }
 
-        // Map entity to response DTO
+        // 5. Map entity to response DTO
         private async Task<ProjectTaskResponse> MapToResponseAsync(
             ProjectTask task)
         {
