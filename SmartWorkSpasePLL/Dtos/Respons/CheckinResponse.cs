@@ -18,7 +18,7 @@ namespace SmartWorkSpasePLL.Dtos.Respons
 
         public List<Card>? Cards { get; set; }
 
-        public Fine? Fine { get; set; }
+        public List<Fine>? Fine { get; set; }
 
     }
 }

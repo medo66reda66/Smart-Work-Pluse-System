@@ -127,5 +127,28 @@ namespace SmartWorkSpasePL.Controllers
                 return NotFound(new { message = ex.Message });
             }
         }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            try
+            {
+                var result = await _projectTaskService.DeleteProjectTaskAsync(
+                    id, currentUserId!);
+                return Ok(result);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(403, new { message = ex.Message });
+            }
+        }
     }
 }

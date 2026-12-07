@@ -246,5 +246,23 @@ namespace SmartWorkSpasePLL.Services.Classes
                 DueDate = task.DueDate
             };
         }
+        public async Task<bool> DeleteProjectTaskAsync(int id, string currentUserId)
+        {
+            if (string.IsNullOrWhiteSpace(currentUserId))
+                throw new UnauthorizedAccessException("User is not authenticated.");
+
+            var task = await _taskRepository.GetByIdAsync(t => t.Id == id);
+
+            if (task == null)
+                throw new KeyNotFoundException("Task not found.");
+
+            if (task.AssignedToId != currentUserId)
+                throw new UnauthorizedAccessException("User is not authorized to delete this task.");
+
+            _taskRepository.Delete(task);
+            await _taskRepository.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

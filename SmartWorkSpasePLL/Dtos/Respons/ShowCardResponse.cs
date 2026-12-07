@@ -13,6 +13,7 @@ namespace SmartWorkSpasePLL.Dtos.Respons
         public string userName { get; set; } = string.Empty;
         public string Color { get; set; } = string.Empty;
 
+        public string UserId { get; set; } = string.Empty;
         public string Source { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
         public DateTime IssuedAt { get; set; }

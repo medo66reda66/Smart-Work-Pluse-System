@@ -275,6 +275,7 @@ namespace SmartWorkSpasePLL.Services.Classes
 
                 taskResponses.Add(new ShowAllProjectTask
                 {
+                    Id = task.Id,
                     AssignedName = assignedName ?? string.Empty,
                     Title = task.Title,
                     Status = task.Status.ToString(),
@@ -525,6 +526,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             return new ShowCardResponse
             {
                 Id = card.Id,
+                UserId = card.ApplicationUserId,
                 userName = userName,
                 Color = card.Color.ToString(),
                 Source = card.Source,

@@ -9,7 +9,7 @@ namespace SmartWorkSpasePL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(DS.ADMIN_ROLE)]
+    [Authorize(Roles = $"{DS.ADMIN_ROLE}")]
     public class CompanySettingController : ControllerBase
     {
         private readonly ICompanySettingService _companySettingService;

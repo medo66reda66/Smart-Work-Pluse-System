@@ -1,12 +1,15 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartWorkSpasePLL.Services.Interfaces;
+using SmartWorkSpasePLL.Utilise;
 using System.Security.Claims;
 
 namespace SmartWorkSpasePL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = $"{DS.MANAGER_ROLE}, {DS.ADMIN_ROLE}")]
     public class ManagerController : ControllerBase
     {
         private readonly IMnagerServise _managerService;
