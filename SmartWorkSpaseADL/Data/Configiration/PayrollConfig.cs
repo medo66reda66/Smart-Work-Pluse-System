@@ -1,11 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SmartWorkSpaseADL.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartWorkSpaseADL.Data.Configiration
 {
@@ -15,30 +11,73 @@ namespace SmartWorkSpaseADL.Data.Configiration
         {
             builder.HasKey(p => p.Id);
 
+            builder.Property(p => p.ApplicationuserId)
+                .IsRequired();
+
+            builder.Property(p => p.Year)
+                .IsRequired();
+
+            builder.Property(p => p.Month)
+                .IsRequired();
+
             builder.Property(p => p.BaseSalary)
-                .HasColumnType("decimal(18,2)")
+                .HasPrecision(18, 2)
                 .IsRequired();
 
             builder.Property(p => p.OvertimeTotal)
-                .HasColumnType("decimal(18,2)")
+                .HasPrecision(18, 2)
                 .IsRequired();
 
             builder.Property(p => p.RewardsTotal)
-                .HasColumnType("decimal(18,2)")
+                .HasPrecision(18, 2)
+                .IsRequired();
+
+            builder.Property(p => p.GrossSalary)
+                .HasPrecision(18, 2)
                 .IsRequired();
 
             builder.Property(p => p.FinesTotal)
-                .HasColumnType("decimal(18,2)")
+                .HasPrecision(18, 2)
+                .IsRequired();
+
+            builder.Property(p => p.AttendanceDeductions)
+                .HasPrecision(18, 2)
+                .IsRequired();
+
+            builder.Property(p => p.TotalDeductions)
+                .HasPrecision(18, 2)
                 .IsRequired();
 
             builder.Property(p => p.NetSalary)
-                .HasColumnType("decimal(18,2)")
+                .HasPrecision(18, 2)
                 .IsRequired();
+
+            builder.Property(p => p.Status)
+                .HasConversion<int>()
+                .IsRequired();
+
+            builder.Property(p => p.CreatedAt)
+                .IsRequired();
+
+            // One payroll per employee per month.
+            builder.HasIndex(p => new
+            {
+                p.ApplicationuserId,
+                p.Year,
+                p.Month
+            })
+            .IsUnique();
 
             builder.HasOne(p => p.Applicationuser)
                 .WithMany(e => e.Payrolls)
                 .HasForeignKey(p => p.ApplicationuserId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // The user who approved this payroll.
+            builder.HasOne(p => p.ApprovedBy)
+                .WithMany()
+                .HasForeignKey(p => p.ApprovedById)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

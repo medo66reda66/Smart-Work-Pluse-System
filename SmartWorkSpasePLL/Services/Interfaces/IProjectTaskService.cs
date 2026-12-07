@@ -1,4 +1,5 @@
-﻿using SmartWorkSpasePLL.Dtos.Request;
+﻿
+using SmartWorkSpasePLL.Dtos.Request;
 using SmartWorkSpasePLL.Dtos.Respons;
 
 namespace SmartWorkSpasePLL.Services.Interfaces
@@ -19,6 +20,5 @@ namespace SmartWorkSpasePLL.Services.Interfaces
 
         Task<List<ProjectTaskResponse>> GetProjectTasksAsync(
             int projectId);
-
     }
 }

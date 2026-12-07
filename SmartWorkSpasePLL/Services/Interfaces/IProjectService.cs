@@ -15,6 +15,9 @@ namespace SmartWorkSpasePLL.Services.Interfaces
         Task<ProjectDetailsResponse> GetProjectByIdAsync(
             int id);
 
+        Task<List<ProjectMemberResponse>> GetProjectMembersAsync(
+            int projectId);
+
         Task<ProjectResponse> UpdateProjectStatusAsync(
             int id,
             UpdateProjectStatusRequest request);
