@@ -128,6 +128,7 @@ namespace SmartWorkSpasePL.Controllers
             }
         }
 
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
             var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
