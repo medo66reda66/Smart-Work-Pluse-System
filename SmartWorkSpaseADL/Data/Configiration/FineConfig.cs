@@ -1,11 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SmartWorkSpaseADL.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartWorkSpaseADL.Data.Configiration
 {
@@ -16,13 +12,18 @@ namespace SmartWorkSpaseADL.Data.Configiration
             builder.HasKey(f => f.Id);
 
             builder.Property(f => f.Amount)
-                .HasColumnType("decimal(18,2)")
+                .HasPrecision(18, 2)
                 .IsRequired();
 
             builder.HasOne(f => f.ApplicationUser)
                 .WithMany(e => e.Fines)
                 .HasForeignKey(f => f.ApplicationUserId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(f => f.Payroll)
+                .WithMany(p => p.Fines)
+                .HasForeignKey(f => f.PayrollId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

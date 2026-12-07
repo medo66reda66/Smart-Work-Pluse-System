@@ -157,7 +157,51 @@ namespace SmartWorkSpasePLL.Services.Classes
             };
         }
 
-        // 4. Update Project Status
+        // 4. Get Project Members
+        public async Task<List<ProjectMemberResponse>> GetProjectMembersAsync(
+            int projectId)
+        {
+            ValidateProjectId(projectId);
+
+            var project = await _projectRepository.GetByIdAsync(
+                p => p.Id == projectId);
+
+            if (project == null)
+                throw new KeyNotFoundException("Project not found.");
+
+            var tasks = await _projectTaskRepository.GetAllAsync(
+                t => t.ProjectId == projectId);
+
+            // Group tasks by employee ID to avoid duplicate members.
+            var membersGroups = tasks
+                .Where(t => !string.IsNullOrWhiteSpace(t.AssignedToId))
+                .GroupBy(t => t.AssignedToId!)
+                .ToList();
+
+            var members = new List<ProjectMemberResponse>();
+
+            foreach (var group in membersGroups)
+            {
+                var employee = await _userManager.FindByIdAsync(group.Key);
+
+                if (employee == null)
+                    continue;
+
+                members.Add(new ProjectMemberResponse
+                {
+                    EmployeeId = employee.Id,
+                    FullName = employee.FullName,
+                    Email = employee.Email,
+                    AssignedTasksCount = group.Count()
+                });
+            }
+
+            return members
+                .OrderBy(m => m.FullName)
+                .ToList();
+        }
+
+        // 5. Update Project Status
         public async Task<ProjectResponse> UpdateProjectStatusAsync(
             int id,
             UpdateProjectStatusRequest request)
@@ -194,7 +238,7 @@ namespace SmartWorkSpasePLL.Services.Classes
                 leader?.FullName ?? "Unknown User");
         }
 
-        // 5. Delete Project
+        // 6. Delete Project
         public async Task DeleteProjectAsync(int id)
         {
             ValidateProjectId(id);

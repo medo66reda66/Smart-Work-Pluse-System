@@ -27,5 +27,16 @@ namespace SmartWorkSpasePLL.Services.Interfaces
         Task<OvertimeSessionResponse> RejectOvertimeSessionAsync(
             int id,
             string approverId);
+
+        Task<OvertimeSessionResponse> StopOvertimeSessionAsync(
+            int id,
+            string employeeId);
+
+        Task<List<OvertimeSessionResponse>> GetAllOvertimeSessionsAsync();
+
+        Task<List<OvertimeSessionResponse>>
+            GetOvertimeSessionsByEmployeeIdAsync(string employeeId);
+
+        Task StopExpiredOvertimeSessionsAsync();
     }
 }

@@ -16,6 +16,8 @@ using SmartWorkSpasePLL.Services.Classes;
 using SmartWorkSpasePLL.Services.Interfaces;
 using SmartWorkSpasePLL.Utilise;
 
+using SmartWorkSpasePL.BackgroundServices;
+
 using System.Text;
 
 namespace SmartWorkSpasePL
@@ -40,32 +42,6 @@ namespace SmartWorkSpasePL
             );
 
             // Identity
-            
-            // Company Settings
-            builder.Services.AddScoped<
-                IRepository<CompanySetting>,
-                Repository<CompanySetting>
-            >();
-
-            builder.Services.AddScoped<
-                ICompanySettingService,
-                CompanySettingService
-            >();
-
-            // Overtime Repositories
-            builder.Services.AddScoped<
-                IRepository<OvertimeSession>,
-                Repository<OvertimeSession>
-            >();
-
-            builder.Services.AddScoped<
-                IRepository<Project>,
-                Repository<Project>
-            >();
-
-            // Overtime Service
-            builder.Services.AddScoped< IOvertimeSessionService, OvertimeSessionService >();
-            // Development
             builder.Services.AddIdentity<Applicationuser, IdentityRole>(options =>
             {
                 options.Password.RequireDigit = false;
@@ -85,6 +61,9 @@ namespace SmartWorkSpasePL
             builder.Services.AddScoped<IRepository<OvertimeSession>, Repository<OvertimeSession>>();
             builder.Services.AddScoped<IRepository<Project>, Repository<Project>>();
             builder.Services.AddScoped<IRepository<ProjectTask>, Repository<ProjectTask>>();
+            builder.Services.AddScoped<IRepository<Card>, Repository<Card>>();
+            builder.Services.AddScoped<IRepository<AttendanceRecord>, Repository<AttendanceRecord>>();
+            builder.Services.AddScoped<IRepository<Fine>, Repository<Fine>>();
 
             // Company Settings Service
             builder.Services.AddScoped<ICompanySettingService, CompanySettingService>();
@@ -93,13 +72,20 @@ namespace SmartWorkSpasePL
             builder.Services.AddScoped<IApplicationuserAuthServise, ApplicationuserAuthServise>();
             builder.Services.AddScoped<ITokenService, TokenService>();
 
-            // Existing Business Services
+            // Finance Service
             builder.Services.AddScoped<IFinanceService, FinanceService>();
+
+            // HR Service
             builder.Services.AddScoped<IHrService, HrService>();
+
+            // Admin Service
             builder.Services.AddScoped<IAdminService, AdminService>();
 
             // Overtime Service
             builder.Services.AddScoped<IOvertimeSessionService, OvertimeSessionService>();
+
+            // Overtime Auto Stop Background Service
+            builder.Services.AddHostedService<OvertimeAutoStopBackgroundService>();
 
             // Project Management Service
             builder.Services.AddScoped<IProjectService, ProjectService>();
@@ -109,15 +95,24 @@ namespace SmartWorkSpasePL
 
             // Database Initializer
             builder.Services.AddScoped<IDBIntializer, DBIntializer>();
+
+            // Profile Service
             builder.Services.AddScoped<IProfileService, ProfileService>();
+
+            // Attendance Services
             builder.Services.AddScoped<IAttendanceRecordAndCardService, AttendanceRecordAndCardService>();
-            builder.Services.AddScoped<IRepository<Card>, Repository<Card>>();
-            builder.Services.AddScoped<IRepository<AttendanceRecord>, Repository<AttendanceRecord>>();
             builder.Services.AddScoped<ICardService, CardService>();
             builder.Services.AddScoped<IAttendanceRecordRepository, AttendanceRecordRepository>();
+
+            // Fine Service
             builder.Services.AddScoped<IfineService, FineService>();
             builder.Services.AddScoped<IMnagerServise, MnagerServise>();
-            builder.Services.AddScoped<IRepository<Fine>, Repository<Fine>>();
+
+            // Rewards Service
+            builder.Services.AddScoped<IRewardService, RewardService>();
+
+            // Payroll Service
+            builder.Services.AddScoped<IPayrollService, PayrollService>();
 
             // JWT Authentication
             builder.Services.AddAuthentication(options =>
@@ -148,6 +143,7 @@ namespace SmartWorkSpasePL
                 };
             });
 
+            // Hangfire - Daily Check-in Only
             builder.Services.AddHangfire(config =>
                 config
                     .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
@@ -177,13 +173,16 @@ namespace SmartWorkSpasePL
                 app.MapOpenApi();
                 app.MapScalarApiReference();
             }
-            
+
             app.UseHttpsRedirection();
 
             app.UseAuthentication();
             app.UseAuthorization();
 
+            // Hangfire Dashboard
             app.UseHangfireDashboard();
+
+            // Daily Check-in Job
             RecurringJob.AddOrUpdate<IAttendanceRecordAndCardService>(
                 "Daily-Checkin",
                 service => service.RunDailyCheckin(),
