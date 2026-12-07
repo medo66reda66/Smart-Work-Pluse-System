@@ -37,7 +37,7 @@ namespace SmartWorkSpasePL.Controllers
         // Update Profile
         [HttpPut("UpdateProfile")]
         public async Task<IActionResult> UpdateProfile(
-            [FromQuery] UpdateProfileResponse updateProfile)
+            [FromForm] UpdateProfileResponse updateProfile)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 

@@ -59,21 +59,28 @@ namespace SmartWorkSpasePLL.Services.Classes
 
             if(updateProfile.ImageUrl != null)
             {
-                var pathimage = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
-                var existingImg = Path.Combine(pathimage, user.ImageUrl);
-                if (existingImg != null)
-                {
-                    if (System.IO.File.Exists(existingImg))
-                        System.IO.File.Delete(existingImg);
-                }
+                try
+                { 
+                    var mainImageName = Guid.NewGuid() + Path.GetExtension(updateProfile.ImageUrl.FileName);
+                    var mainImagePath = Path.Combine("wwwroot", "images", mainImageName);
+                    using (var stream = new FileStream(mainImagePath, FileMode.Create))
+                    {
+                        await updateProfile.ImageUrl.CopyToAsync(stream);
+                    }
+                    user.ImageUrl = mainImageName;
 
-                var mainImageName = Guid.NewGuid() + Path.GetExtension(updateProfile.ImageUrl.FileName);
-                var mainImagePath = Path.Combine("wwwroot", "images", mainImageName);
-                using (var stream = new FileStream(mainImagePath, FileMode.Create))
-                {
-                    await updateProfile.ImageUrl.CopyToAsync(stream);
+                    var pathimage = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+                    var existingImg = Path.Combine(pathimage, user.ImageUrl);
+                    if (existingImg != null)
+                    {
+                        if (System.IO.File.Exists(existingImg))
+                            System.IO.File.Delete(existingImg);
+                    } 
                 }
-                user.ImageUrl = mainImageName;
+                catch (Exception ex)
+                {
+                    // Handle the exception (e.g., log it)
+                }
             }
 
             var updateResult = await _userManager.UpdateAsync(user);
