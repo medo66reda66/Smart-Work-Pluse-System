@@ -23,8 +23,7 @@ namespace SmartWorkSpasePLL.Dtos.Respons
         public string City { get; set; } = string.Empty;
         [Required]
         public Gender gender { get; set; }
-        [Required]
-        public IFormFile ImageUrl { get; set; } 
+        public IFormFile? ImageUrl { get; set; } 
 
     }
 }
