@@ -15,7 +15,7 @@ namespace SmartWorkSpasePLL.Services.Interfaces
 
 
         Task<bool> CheckInOncePerDay(string userId);
-        Task<(bool,Fine?)> CkeckFineBeforInter(string userId);
+        Task<(bool,List<Fine>?)> CkeckFineBeforInter(string userId);
         Task<(AttendanceStatus Status, bool IsLeaveDay)> GetAbsenceStatus(string userId);
         Task<AttendanceRecord> CreateAttendanceRecordChecKin(string userid);
         Task<(CardColor color, string sourcetype, AttendanceRecord record)> GetColerCard(AttendanceRecord record);

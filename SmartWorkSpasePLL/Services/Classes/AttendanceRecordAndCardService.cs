@@ -98,7 +98,7 @@ namespace SmartWorkSpasePLL.Services.Classes
             return true;
         }
 
-        public async Task<(bool,Fine?)> CkeckFineBeforInter(string userId)
+        public async Task<(bool,List<Fine>?)> CkeckFineBeforInter(string userId)
         {
             var company = await _company.GetCompanySettingByIdAsync(1);
             if (company == null)
@@ -106,8 +106,8 @@ namespace SmartWorkSpasePLL.Services.Classes
 
             if (company.RequireFinePaymentBeforeCheckIn)
             {
-                var fine =await _finerepository.GetByIdAsync(e=>e.ApplicationUserId == userId && e.BlocksCheckIn == true && e.Status == FineStatus.Unpaid);
-                if (fine != null)
+                var fine =await _finerepository.GetAllAsync(e=>e.ApplicationUserId == userId && e.BlocksCheckIn == true && e.Status == FineStatus.Unpaid);
+                if (fine != null && fine.Any())
                 {
                     return (false,fine);
                 }

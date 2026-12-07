@@ -103,7 +103,7 @@ namespace SmartWorkSpasePL.Controllers
             {
                 return BadRequest(new
                 {
-                    Message = $"You have collected black cards. A fine has been applied to your account. Please pay the fine:{result.Fine} before checking in."
+                    Message = $"You have collected black cards. A fine has been applied to your account. Please pay the fine:{string.Join(", ", result.Fine.Select(f => f.Amount))} before checking in."
                 });
             }
 

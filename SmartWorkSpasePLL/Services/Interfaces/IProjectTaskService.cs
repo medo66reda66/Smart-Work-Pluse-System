@@ -20,5 +20,8 @@ namespace SmartWorkSpasePLL.Services.Interfaces
 
         Task<List<ProjectTaskResponse>> GetProjectTasksAsync(
             int projectId);
+
+        Task<bool> DeleteProjectTaskAsync(int id, string currentUserId);
+
     }
 }
