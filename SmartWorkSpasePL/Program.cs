@@ -122,6 +122,9 @@ namespace SmartWorkSpasePL
 
                 options.DefaultChallengeScheme =
                     JwtBearerDefaults.AuthenticationScheme;
+
+                options.DefaultForbidScheme =
+                    JwtBearerDefaults.AuthenticationScheme;
             })
             .AddJwtBearer(options =>
             {

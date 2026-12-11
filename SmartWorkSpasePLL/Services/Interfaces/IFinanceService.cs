@@ -14,7 +14,7 @@ namespace SmartWorkSpasePLL.Services.Interfaces
         Task<Notification> GetNotificationById(int id, string userId);
         Task<bool> AddBasicSalaryToUser(string userId, string financeUserId, decimal basicSalary);
 
-        Task<bool> PaidFine(string userid);
+        //Task<bool> PaidFine(List<Fine> fines);
         Task<List<FineAllResponse>> ShowAllFines(string? username, string? type, string? status, DateTime? date);
         Task<FineAllResponse?> ShowFineById(int id);
     }

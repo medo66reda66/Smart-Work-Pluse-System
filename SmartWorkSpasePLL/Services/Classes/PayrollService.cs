@@ -10,17 +10,21 @@ using System.Data;
 
 namespace SmartWorkSpasePLL.Services.Classes
 {
+    
     public class PayrollService : IPayrollService
     {
         private readonly AppDbContext _context;
         private readonly UserManager<Applicationuser> _userManager;
+        private readonly IFinanceService _financeService;
 
         public PayrollService(
             AppDbContext context,
-            UserManager<Applicationuser> userManager)
+            UserManager<Applicationuser> userManager,
+            IFinanceService financeService)
         {
             _context = context;
             _userManager = userManager;
+            _financeService = financeService;
         }
 
         // ==========================================

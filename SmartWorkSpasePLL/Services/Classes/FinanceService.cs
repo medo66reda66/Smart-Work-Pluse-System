@@ -89,53 +89,53 @@ namespace SmartWorkSpasePLL.Services.Classes
             return result.Succeeded;
         }
 
-        public async Task<bool> PaidFine(string userid)
-        {
-            var unpaidfine = await _repository.GetByIdAsync(e =>
-                e.ApplicationUserId == userid &&
-                e.Status == FineStatus.Unpaid);
+        //public async Task<bool> Paid(List<Fine> fines)
+        //{
+        //    foreach (var fine in fines)
+        //    {
+        //        var unpaidfine = await _repository.GetByIdAsync(e =>
+        //            e.ApplicationUserId == fine.ApplicationUserId &&
+        //            e.Status == FineStatus.Unpaid);
+        //    if (unpaidfine == null)
+        //        return false;
 
-            if (unpaidfine == null)
-                return false;
+        //    var user = await _userManager.FindByIdAsync(fine.ApplicationUserId);
+        //    if (user == null)
+        //        throw new ArgumentException("user is null");
 
-            var user = await _userManager.FindByIdAsync(userid);
+        //    unpaidfine.Status = FineStatus.Paid;
+        //    unpaidfine.PaidAt = true;
+        //    unpaidfine.BlocksCheckIn = false;
 
-            if (user == null)
-                throw new ArgumentException("user is null");
+        //        await _repository.SaveChangesAsync();
 
-            unpaidfine.Status = FineStatus.Paid;
-            unpaidfine.PaidAt = true;
-            unpaidfine.BlocksCheckIn = false;
+        //        var hrUsers = await _userManager.GetUsersInRoleAsync(DS.HR_ROLE);
 
-            await _repository.SaveChangesAsync();
+        //        foreach (var item in hrUsers)
+        //        {
+        //            var notif = new SmartWorkSpaseADL.Entities.Notification
+        //            {
+        //                ApplicationUserId = item.Id,
+        //                RelatedUserId = userid,
+        //                Type = "FinePaid",
 
-            var hrUsers = await _userManager.GetUsersInRoleAsync(DS.HR_ROLE);
+        //                Message = $"Fine Paid Successfully! " +
+        //                          $"Employee: {user.FullName}. " +
+        //                          $"Fine Type: {unpaidfine.Type}. " +
+        //                          $"Fine Amount: {unpaidfine.Amount}. " +
+        //                          $"Status: Paid.",
 
-            foreach (var item in hrUsers)
-            {
-                var notif = new SmartWorkSpaseADL.Entities.Notification
-                {
-                    ApplicationUserId = item.Id,
-                    RelatedUserId = userid,
-                    Type = "FinePaid",
+        //                IsRead = false,
+        //                CreatedAt = DateTime.UtcNow
+        //            };
 
-                    Message = $"Fine Paid Successfully! " +
-                              $"Employee: {user.FullName}. " +
-                              $"Fine Type: {unpaidfine.Type}. " +
-                              $"Fine Amount: {unpaidfine.Amount}. " +
-                              $"Status: Paid.",
+        //            _notificationRepository.Add(notif);
+        //        }
+            
+        //    await _notificationRepository.SaveChangesAsync();
 
-                    IsRead = false,
-                    CreatedAt = DateTime.UtcNow
-                };
-
-                _notificationRepository.Add(notif);
-            }
-
-            await _notificationRepository.SaveChangesAsync();
-
-            return true;
-        }
+        //    return true;
+        //}
 
         public async Task<List<FineAllResponse>> ShowAllFines(
             string? username,
